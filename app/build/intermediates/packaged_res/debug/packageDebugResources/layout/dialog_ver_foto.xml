@@ -15,11 +15,10 @@
 
     <Button
         android:id="@+id/btnCerrarFoto"
+        style="@style/BotonRedondeado.Azul"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:backgroundTint="@color/azul"
-        android:text="@string/cerrar"
-        android:textColor="@color/blanco" />
+        android:text="@string/cerrar" />
 
 </LinearLayout>

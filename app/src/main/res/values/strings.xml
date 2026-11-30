@@ -83,4 +83,15 @@
     <string name="descripcion_miniatura">Foto del ticket</string>
     <string name="descripcion_preview_ticket">Vista previa del ticket</string>
     <string name="sin_fecha">Sin fecha</string>
+
+    <string name="nav_inicio">Inicio</string>
+    <string name="nav_gastos">Gastos</string>
+    <string name="nav_usuario">Usuario</string>
+
+    <string name="nuevo_gasto_titulo">Nuevo gasto</string>
+    <string name="ubicacion_obteniendo">Obteniendo ubicación…</string>
+    <string name="ubicacion_no_disponible">Ubicación no disponible</string>
+    <string name="permiso_ubicacion_titulo">Permiso de ubicación</string>
+    <string name="permiso_ubicacion_mensaje">PocketTicket usa tu ubicación para registrar dónde hiciste cada gasto.</string>
+    <string name="error_saldo_insuficiente">El gasto supera tu saldo disponible (%1$s)</string>
 </resources>

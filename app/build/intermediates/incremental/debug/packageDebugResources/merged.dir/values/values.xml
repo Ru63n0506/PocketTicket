@@ -44,6 +44,7 @@
     <string name="error_monto">Ingresa un monto válido mayor a 0</string>
     <string name="error_nombre">Escribe un nombre</string>
     <string name="error_saldo">No se pudo agregar el saldo</string>
+    <string name="error_saldo_insuficiente">El gasto supera tu saldo disponible (%1$s)</string>
     <string name="error_ultimo_usuario">Debe existir al menos un usuario</string>
     <string name="error_usuario">No se pudo cargar el usuario</string>
     <string name="foto_no_guardada">No se guardó la foto</string>
@@ -58,8 +59,14 @@
     <string name="label_monto">Monto</string>
     <string name="label_monto_saldo">Monto a agregar</string>
     <string name="label_nombre">Nombre</string>
+    <string name="nav_gastos">Gastos</string>
+    <string name="nav_inicio">Inicio</string>
+    <string name="nav_usuario">Usuario</string>
+    <string name="nuevo_gasto_titulo">Nuevo gasto</string>
     <string name="permiso_camara_mensaje">PocketTicket necesita la cámara para fotografiar tus tickets.</string>
     <string name="permiso_camara_titulo">Permiso de cámara requerido</string>
+    <string name="permiso_ubicacion_mensaje">PocketTicket usa tu ubicación para registrar dónde hiciste cada gasto.</string>
+    <string name="permiso_ubicacion_titulo">Permiso de ubicación</string>
     <string name="saldo_agregado">Saldo agregado</string>
     <string name="saldo_inicial">$5,000.00</string>
     <string name="saldo_resumen">%1$d gastos | Gastado: %2$s</string>
@@ -69,6 +76,8 @@
     <string name="sin_foto">Este gasto no tiene foto</string>
     <string name="sin_gastos">Aún no hay gastos registrados.</string>
     <string name="titulo_ultimos_gastos">Últimos gastos</string>
+    <string name="ubicacion_no_disponible">Ubicación no disponible</string>
+    <string name="ubicacion_obteniendo">Obteniendo ubicación…</string>
     <string name="usuario_actualizado">Datos actualizados</string>
     <string name="usuario_agregado">Usuario agregado</string>
     <string name="usuario_boton">Usuario: %1$s</string>
@@ -78,11 +87,46 @@
     <string name="usuario_principal">Usuario principal</string>
     <string name="usuarios_seleccionar">Selecciona el usuario activo</string>
     <string name="ver_ticket_titulo">Foto del ticket</string>
+    <style name="BotonRedondeado" parent="Widget.AppCompat.Button">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:elevation">2dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+    <style name="BotonRedondeado.Azul">
+        <item name="android:background">@drawable/btn_redondeado_azul</item>
+        <item name="android:textColor">@color/blanco</item>
+    </style>
+    <style name="BotonRedondeado.Circulo">
+        <item name="android:background">@drawable/btn_redondeado_circulo</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:elevation">1dp</item>
+        <item name="android:textColor">@color/rojo</item>
+    </style>
+    <style name="BotonRedondeado.Gris">
+        <item name="android:background">@drawable/btn_redondeado_gris</item>
+        <item name="android:textColor">@color/negro</item>
+    </style>
+    <style name="BotonRedondeado.GrisRojo">
+        <item name="android:background">@drawable/btn_redondeado_gris</item>
+        <item name="android:textColor">@color/rojo</item>
+    </style>
     <style name="Theme.PocketTicket" parent="Theme.AppCompat.Light.NoActionBar">
         <item name="colorPrimary">@color/azul</item>
         <item name="colorPrimaryDark">@color/azul_oscuro</item>
         <item name="colorAccent">@color/azul</item>
         <item name="android:windowBackground">@color/blanco</item>
         <item name="android:statusBarColor">@color/azul_oscuro</item>
+    </style>
+    <style name="Theme.PocketTicket.Splash" parent="Theme.PocketTicket">
+        <item name="android:windowBackground">@color/azul</item>
     </style>
 </resources>

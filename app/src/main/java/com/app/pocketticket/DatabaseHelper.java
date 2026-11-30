@@ -15,7 +15,7 @@ import java.util.ArrayList;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     public static final String DB_NOMBRE = "pocketticket.db";
-    public static final int DB_VERSION = 3;
+    public static final int DB_VERSION = 4;
     public static final double SALDO_INICIAL = 5000.0d;
 
     public static final String TABLA_USUARIOS = "usuarios";
@@ -30,6 +30,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String COL_MONTO = "monto";
     public static final String COL_FECHA = "fecha";
     public static final String COL_IMAGEN_URI = "imagen_uri";
+    public static final String COL_UBICACION = "ubicacion";
     public static final String COL_USUARIO_ID = "usuario_id";
 
     private static final String TABLA_INGRESOS_ANTERIOR = "ingresos";
@@ -50,6 +51,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                     COL_MONTO + " REAL, " +
                     COL_FECHA + " TEXT, " +
                     COL_IMAGEN_URI + " TEXT, " +
+                    COL_UBICACION + " TEXT, " +
                     COL_USUARIO_ID + " INTEGER NOT NULL DEFAULT 1, " +
                     "FOREIGN KEY (" + COL_USUARIO_ID + ") REFERENCES " +
                     TABLA_USUARIOS + "(" + COL_ID + ") ON DELETE CASCADE);";
@@ -95,6 +97,10 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public void onUpgrade(@NonNull SQLiteDatabase db, int oldVersion, int newVersion) {
         if (oldVersion < 3) {
             migrarAUsuarios(db);
+        }
+        if (oldVersion >= 3 && oldVersion < 4) {
+            db.execSQL("ALTER TABLE " + TABLA_GASTOS + " ADD COLUMN " +
+                    COL_UBICACION + " TEXT;");
         }
     }
 
@@ -272,6 +278,15 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                               double monto,
                               @Nullable String fecha,
                               @Nullable String imagenUri) {
+        return insertarGasto(usuarioId, concepto, monto, fecha, imagenUri, null);
+    }
+
+    public long insertarGasto(long usuarioId,
+                              @NonNull String concepto,
+                              double monto,
+                              @Nullable String fecha,
+                              @Nullable String imagenUri,
+                              @Nullable String ubicacion) {
         SQLiteDatabase db = getWritableDatabase();
         ContentValues valores = new ContentValues();
         valores.put(COL_USUARIO_ID, usuarioId);
@@ -285,6 +300,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             valores.put(COL_IMAGEN_URI, imagenUri);
         }
 
+        if (ubicacion == null || ubicacion.trim().isEmpty()) {
+            valores.putNull(COL_UBICACION);
+        } else {
+            valores.put(COL_UBICACION, ubicacion);
+        }
+
         try {
             return db.insert(TABLA_GASTOS, null, valores);
         } catch (Exception e) {
@@ -294,7 +315,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     public long insertarGasto(@NonNull Gasto gasto) {
         return insertarGasto(gasto.getUsuarioId(), gasto.getConcepto(),
-                gasto.getMonto(), gasto.getFecha(), gasto.getImagenUri());
+                gasto.getMonto(), gasto.getFecha(), gasto.getImagenUri(),
+                gasto.getUbicacion());
     }
 
     @NonNull
@@ -357,7 +379,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         String[] columnas = {
                 COL_ID, COL_USUARIO_ID, COL_CONCEPTO, COL_MONTO,
-                COL_FECHA, COL_IMAGEN_URI
+                COL_FECHA, COL_IMAGEN_URI, COL_UBICACION
         };
 
         try (Cursor cursor = db.query(
@@ -396,6 +418,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         gasto.setMonto(cursor.getDouble(cursor.getColumnIndexOrThrow(COL_MONTO)));
         gasto.setFecha(cursor.getString(cursor.getColumnIndexOrThrow(COL_FECHA)));
         gasto.setImagenUri(cursor.getString(cursor.getColumnIndexOrThrow(COL_IMAGEN_URI)));
+        gasto.setUbicacion(cursor.getString(cursor.getColumnIndexOrThrow(COL_UBICACION)));
         return gasto;
     }
 }

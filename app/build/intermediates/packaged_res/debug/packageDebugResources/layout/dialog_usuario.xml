@@ -47,20 +47,18 @@
 
         <Button
             android:id="@+id/btnCancelarUsuario"
+            style="@style/BotonRedondeado.Gris"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="@color/gris_claro"
-            android:text="@string/boton_cancelar"
-            android:textColor="@color/negro" />
+            android:text="@string/boton_cancelar" />
 
         <Button
             android:id="@+id/btnGuardarUsuario"
+            style="@style/BotonRedondeado.Azul"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:backgroundTint="@color/azul"
-            android:text="@string/boton_guardar"
-            android:textColor="@color/blanco" />
+            android:text="@string/boton_guardar" />
     </LinearLayout>
 
 </LinearLayout>

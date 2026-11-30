@@ -78,6 +78,10 @@ public class GastoAdapter extends RecyclerView.Adapter<GastoAdapter.GastoViewHol
 
         holder.tvMonto.setText("- " + formatoMoneda.format(gasto.getMonto()));
 
+        holder.tvUbicacion.setText(gasto.tieneUbicacion()
+                ? gasto.getUbicacion()
+                : contexto.getString(R.string.ubicacion_no_disponible));
+
         holder.btnEliminar.setOnClickListener(v -> listener.onEliminar(gasto));
 
         holder.itemView.setOnClickListener(v -> {
@@ -140,6 +144,7 @@ public class GastoAdapter extends RecyclerView.Adapter<GastoAdapter.GastoViewHol
         final TextView tvConcepto;
         final TextView tvFecha;
         final TextView tvMonto;
+        final TextView tvUbicacion;
         final ImageView ivMiniatura;
         final Button btnEliminar;
 
@@ -148,6 +153,7 @@ public class GastoAdapter extends RecyclerView.Adapter<GastoAdapter.GastoViewHol
             tvConcepto = itemView.findViewById(R.id.tvConcepto);
             tvFecha = itemView.findViewById(R.id.tvFecha);
             tvMonto = itemView.findViewById(R.id.tvMonto);
+            tvUbicacion = itemView.findViewById(R.id.tvUbicacion);
             ivMiniatura = itemView.findViewById(R.id.ivMiniatura);
             btnEliminar = itemView.findViewById(R.id.btnEliminar);
         }

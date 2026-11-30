@@ -8,6 +8,7 @@ public class Gasto {
     private double monto;
     private String fecha;
     private String imagenUri;
+    private String ubicacion;
 
     public long getId() {
         return id;
@@ -57,7 +58,19 @@ public class Gasto {
         this.imagenUri = imagenUri;
     }
 
+    public String getUbicacion() {
+        return ubicacion;
+    }
+
+    public void setUbicacion(String ubicacion) {
+        this.ubicacion = ubicacion;
+    }
+
     public boolean tieneImagen() {
         return imagenUri != null && !imagenUri.trim().isEmpty();
+    }
+
+    public boolean tieneUbicacion() {
+        return ubicacion != null && !ubicacion.trim().isEmpty();
     }
 }

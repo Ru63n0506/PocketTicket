@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PocketTicket · Prototipos de interfaz</title>
+<style>
+  :root {
+    --azul: #2196F3;
+    --azul-oscuro: #1976D2;
+    --gris-fondo: #F5F5F5;
+    --gris-claro: #E0E0E0;
+    --gris-texto: #757575;
+    --negro: #000000;
+    --blanco: #FFFFFF;
+    --rojo: #D32F2F;
+    --rojo-claro: #FFCDD2;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #dfe7ef;
+    font-family: Roboto, "Segoe UI", Arial, sans-serif;
+    color: #1c2430;
+  }
+
+  body { padding: 40px 24px 60px; }
+
+  h1 {
+    max-width: 1500px;
+    margin: 0 auto 12px;
+    font-size: 26px;
+    font-weight: 700;
+  }
+
+  .intro {
+    max-width: 1500px;
+    margin: 0 auto 36px;
+    color: #4b5a6b;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .gallery {
+    max-width: 1500px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(410px, 410px));
+    gap: 46px 54px;
+    justify-content: center;
+    align-items: start;
+  }
+
+  .prototype {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .prototype .caption {
+    font-size: 12px;
+    line-height: 1.35;
+    color: #425268;
+    text-align: center;
+    max-width: 360px;
+  }
+
+  .prototype .caption strong {
+    display: block;
+    color: #1c2430;
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+
+  .phone {
+    width: 410px;
+    height: 864px;
+    border: 10px solid #161a1f;
+    border-radius: 46px;
+    background: #161a1f;
+    box-shadow: 0 22px 48px rgba(15, 28, 45, 0.28);
+    overflow: hidden;
+    position: relative;
+    flex: 0 0 auto;
+  }
+
+  .screen {
+    width: 100%;
+    height: 100%;
+    background: var(--gris-fondo);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .statusbar {
+    height: 30px;
+    flex: 0 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--azul-oscuro);
+    letter-spacing: 0.2px;
+  }
+
+  .statusbar.splash { background: var(--azul); }
+  .statusbar .icons { display: flex; gap: 5px; align-items: center; font-size: 10px; }
+  .statusbar .dot { width: 7px; height: 7px; border-radius: 50%; background: #fff; display: inline-block; }
+  .statusbar .bar { width: 12px; height: 6px; border: 1px solid #fff; border-radius: 1px; display: inline-block; position: relative; }
+  .statusbar .bar::after { content: ""; position: absolute; right: -3px; top: 1px; width: 2px; height: 3px; background: #fff; border-radius: 1px; }
+
+  .content {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .bottom-nav {
+    height: 64px;
+    flex: 0 0 64px;
+    background: var(--blanco);
+    border-top: 1px solid var(--gris-claro);
+    display: flex;
+    align-items: stretch;
+  }
+
+  .nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 10px;
+    color: var(--gris-texto);
+  }
+
+  .nav-item.active { color: var(--azul); font-weight: 600; }
+  .nav-item svg { width: 22px; height: 22px; fill: currentColor; }
+
+  .btn {
+    border: 0;
+    border-radius: 24px;
+    min-height: 48px;
+    padding: 12px 20px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,.15);
+  }
+
+  .btn-blue { background: var(--azul); color: var(--blanco); }
+  .btn-gray { background: var(--gris-claro); color: var(--negro); }
+  .btn-red { background: var(--gris-claro); color: var(--rojo); }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { flex: 1; }
+
+  /* Splash */
+  .splash {
+    background: var(--azul);
+    align-items: center;
+    justify-content: center;
+    color: var(--blanco);
+    text-align: center;
+    padding: 32px;
+  }
+
+  .splash .statusbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+  }
+
+  .splash .logo {
+    width: 112px;
+    height: 112px;
+    object-fit: contain;
+    border-radius: 26px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.18);
+  }
+
+  .splash h2 {
+    margin: 20px 0 0;
+    color: #fff;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+
+  .spinner {
+    width: 32px;
+    height: 32px;
+    margin-top: 28px;
+    border: 3px solid rgba(255,255,255,.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+  }
+
+  /* Inicio */
+  .home { padding: 12px; }
+  .balance-card {
+    background: var(--azul);
+    color: var(--blanco);
+    padding: 16px;
+  }
+  .balance-user { font-size: 12px; opacity: .95; }
+  .balance-label { margin-top: 8px; font-size: 14px; }
+  .balance-amount { margin-top: 4px; font-size: 32px; font-weight: 700; line-height: 1.1; }
+  .balance-summary { margin-top: 4px; font-size: 12px; opacity: .95; }
+  .home-actions { display: flex; gap: 8px; margin-top: 16px; }
+  .home-actions .btn { flex: 1; padding-left: 10px; padding-right: 10px; }
+  .home-actions + .btn { margin-top: 8px; width: 100%; }
+
+  /* Historial */
+  .history { padding: 12px; }
+  .expense {
+    background: var(--blanco);
+    margin-bottom: 1px;
+  }
+  .expense-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+  }
+  .thumb {
+    width: 56px;
+    height: 56px;
+    flex: 0 0 56px;
+    background: var(--gris-claro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: var(--gris-texto);
+  }
+  .thumb svg { width: 28px; height: 28px; fill: currentColor; }
+  .thumb.photo { padding: 4px; }
+  .thumb .mini-ticket {
+    width: 40px;
+    height: 48px;
+    background: #fff;
+    border: 1px solid #cfd8dc;
+    box-shadow: 0 1px 2px rgba(0,0,0,.12);
+    transform: rotate(-4deg);
+    padding: 4px 3px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .thumb .mini-ticket i {
+    display: block;
+    height: 2px;
+    background: #c8d0d6;
+    border-radius: 1px;
+  }
+  .thumb .mini-ticket i:nth-child(1) { width: 70%; background: #90a4ae; }
+  .thumb .mini-ticket i:nth-child(4) { width: 55%; background: #90a4ae; }
+
+  .expense-text { min-width: 0; flex: 1; }
+  .expense-concept { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .expense-date { margin-top: 2px; font-size: 12px; color: var(--gris-texto); }
+  .expense-amount { font-size: 18px; font-weight: 700; color: var(--rojo); white-space: nowrap; margin-left: 8px; }
+  .delete-circle {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--gris-claro);
+    color: var(--rojo);
+    font-size: 14px;
+    font-weight: 700;
+    margin-left: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 1px rgba(0,0,0,.12);
+  }
+  .expense-loc {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 12px 10px;
+    color: var(--gris-texto);
+    font-size: 11px;
+  }
+  .expense-loc svg { width: 14px; height: 14px; fill: currentColor; flex: 0 0 14px; }
+  .expense-loc span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .expense-divider { height: 1px; background: var(--gris-claro); }
+
+  .empty-state {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    color: var(--gris-texto);
+    font-size: 14px;
+    text-align: center;
+  }
+
+  /* Usuarios */
+  .users { padding: 16px; }
+  .label { color: var(--gris-texto); font-size: 12px; }
+  .spinner-field {
+    margin-top: 4px;
+    min-height: 48px;
+    background: #fff;
+    border-bottom: 1px solid #9aa7b3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    font-size: 16px;
+  }
+  .spinner-field .chevron { color: var(--gris-texto); font-size: 18px; line-height: 1; }
+  .users .btn { width: 100%; margin-top: 20px; }
+  .users .btn + .btn { margin-top: 8px; }
+
+  /* Nuevo gasto */
+  .expense-form { padding: 16px; }
+  .form-title { font-size: 20px; font-weight: 700; color: var(--negro); }
+  .ticket-preview {
+    margin-top: 16px;
+    height: 180px;
+    background: #e7ebee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .ticket-preview .receipt { width: 148px; min-height: 142px; }
+  .receipt {
+    background: #fff;
+    border: 1px solid #cfd8dc;
+    box-shadow: 0 7px 16px rgba(0,0,0,.16);
+    padding: 10px 10px 8px;
+    transform: rotate(-2deg);
+  }
+  .receipt-head { font-size: 8px; font-weight: 700; text-align: center; letter-spacing: .4px; color: #37474f; }
+  .receipt-sub { margin-top: 2px; font-size: 6px; text-align: center; color: #78909c; }
+  .receipt-line { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 6px; color: #546e7a; }
+  .receipt-line i { display: block; height: 2px; width: 46px; background: #cfd8dc; border-radius: 1px; margin-top: 2px; }
+  .receipt-total { margin-top: 8px; padding-top: 5px; border-top: 1px dashed #b0bec5; display: flex; justify-content: space-between; font-size: 8px; font-weight: 700; color: #263238; }
+  .receipt-barcode { margin-top: 7px; height: 12px; background: repeating-linear-gradient(90deg,#263238 0 1px,transparent 1px 3px); opacity: .75; }
+
+  .form-label { margin-top: 16px; font-size: 12px; color: var(--negro); }
+  .form-field {
+    min-height: 40px;
+    border-bottom: 1px solid #9aa7b3;
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    color: #1c2430;
+    padding: 2px 0;
+  }
+  .form-field.hint { color: #8b98a5; }
+  .form-field.active { border-bottom: 2px solid var(--azul); }
+  .location-row { display: flex; align-items: center; gap: 6px; margin-top: 14px; color: var(--gris-texto); font-size: 12px; }
+  .location-row svg { width: 16px; height: 16px; fill: currentColor; flex: 0 0 16px; }
+  .form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+
+  /* Dialogs */
+  .dialog-bg { position: absolute; top: 30px; right: 0; bottom: 0; left: 0; }
+  .scrim { position: absolute; inset: 0; background: rgba(0,0,0,.48); }
+  .dialog {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 320px;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.35);
+    overflow: hidden;
+  }
+  .dialog-title {
+    padding: 20px 20px 0;
+    font-size: 19px;
+    font-weight: 700;
+    color: #1c2430;
+  }
+  .dialog-body { padding: 16px 20px 8px; }
+  .dialog-body .form-label { margin-top: 0; }
+  .dialog-body .form-field { min-height: 38px; }
+  .dialog-body .form-label + .form-field { margin-top: 4px; }
+  .dialog-body .form-label + .form-label { margin-top: 12px; }
+  .dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    padding: 10px 14px 14px;
+  }
+  .dialog-actions .btn {
+    min-height: 38px;
+    padding: 8px 14px;
+    background: transparent;
+    box-shadow: none;
+    color: var(--azul);
+    font-size: 12px;
+    letter-spacing: .3px;
+  }
+  .dialog-actions .btn.strong { font-weight: 700; }
+  .dialog-actions .btn.danger { color: var(--rojo); }
+  .dialog-message { font-size: 13px; line-height: 1.45; color: #37474f; }
+  .dialog-photo { width: 340px; }
+  .dialog-photo .photo {
+    height: 300px;
+    background: #e7ebee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 14px 8px 4px;
+    overflow: hidden;
+  }
+  .dialog-photo .receipt { transform: rotate(1deg) scale(1.2); }
+  .dialog-photo .btn { margin: 8px; width: calc(100% - 16px); }
+
+  .note {
+    max-width: 1500px;
+    margin: 40px auto 0;
+    color: #4b5a6b;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+  <h1>PocketTicket · Prototipos de interfaz</h1>
+  <p class="intro">Representaciones de alta fidelidad construidas a partir de los layouts XML, los estilos y los textos reales de la aplicación. Cada tarjeta muestra el nombre de la pantalla y su propósito. La versión documentada corresponde al commit <code>0b91a24</code>.</p>
+
+  <div class="gallery">
+    <!-- P-01 Splash -->
+    <div class="prototype">
+      <div class="phone" data-name="p01-splash">
+        <div class="screen splash">
+          <div class="statusbar splash"><span>9:41</span><span class="icons"><span class="dot"></span><span class="dot"></span><span class="bar"></span></span></div>
+          <img class="logo" src="assets/icono.png" alt="Icono de PocketTicket">
+          <h2>PocketTicket</h2>
+          <div class="spinner"></div>
+        </div>
+      </div>
+      <div class="caption"><strong>P-01 · Splash</strong>Presentación de la marca durante 3.5 segundos.</div>
+    </div>
+
+    <!-- P-02 Inicio -->
+    <div class="prototype">
+      <div class="phone" data-name="p02-inicio">
+        <div class="screen">
+          <div class="statusbar"><span>9:41</span><span class="icons"><span class="dot"></span><span class="dot"></span><span class="bar"></span></span></div>
+          <div class="content home">
+            <div class="balance-card">
+              <div class="balance-user">Usuario: Ana</div>
+              <div class="balance-label">Dinero disponible</div>
+              <div class="balance-amount">$4,250.00</div>
+              <div class="balance-summary">3 gastos | Gastado: $750.00</div>
+            </div>
+            <div class="home-actions">
+              <button class="btn btn-blue">Tomar foto</button>
+              <button class="btn btn-blue">Gasto manual</button>
+            </div>
+            <button class="btn btn-gray">+ Agregar saldo</button>
+          </div>
+          <nav class="bottom-nav">
+            <div class="nav-item active"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Inicio</div>
+            <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>Gastos</div>
+            <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Usuario</div>
+          </nav>
+        </div>
+      </div>
+      <div class="caption"><strong>P-02 · Inicio</strong>Saldo disponible, resumen y acciones rápidas.</div>
+    </div>
+
+    <!-- P-03 Historial -->
+    <div class="prototype">
+      <div class="phone" data-name="p03-historial">
+        <div class="screen">
+          <div class="statusbar"><span>9:41</span><span class="icons"><span class="dot"></span><span class="dot"></span><span class="bar"></span></span></div>
+          <div class="content history">
+            <article class="expense">
+              <div class="expense-main">
+                <div class="thumb photo"><div class="mini-ticket"><i></i><i></i><i></i><i></i><i></i></div></div>
+                <div class="expense-text">
+                  <div class="expense-concept">Súper La Esquina</div>
+                  <div class="expense-date">01/12/2026 18:30</div>
+                </div>
+                <div class="expense-amount">-$245.50</div>
+                <button class="delete-circle">X</button>
+              </div>
+              <div class="expense-loc">
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                <span>Av. Juárez, Centro</span>
+              </div>
+              <div class="expense-divider"></div>
+            </article>
+            <article class="expense">
+              <div class="expense-main">
+                <div class="thumb"><svg viewBox="0 0 24 24"><path d="M18 17H6v-2h12v2zM18 13H6v-2h12v2zM18 9H6V7h12v2zM3 22l1.5-1.5L6 22l1.5-1.5L9 22l1.5-1.5L12 22l1.5-1.5L15 22l1.5-1.5L18 22l1.5-1.5L21 22V2l-1.5 1.5L18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2 4.5 3.5 3 2v20z"/></svg></div>
+                <div class="expense-text">
+                  <div class="expense-concept">Café Central</div>
+                  <div class="expense-date">01/12/2026 09:15</div>
+                </div>
+                <div class="expense-amount">-$85.00</div>
+                <button class="delete-circle">X</button>
+              </div>
+              <div class="expense-loc">
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                <span>Calle 5 de Mayo, Centro</span>
+              </div>
+              <div class="expense-divider"></div>
+            </article>
+            <article class="expense">
+              <div class="expense-main">
+                <div class="thumb"><svg viewBox="0 0 24 24"><path d="M18 17H6v-2h12v2zM18 13H6v-2h12v2zM18 9H6V7h12v2zM3 22l1.5-1.5L6 22l1.5-1.5L9 22l1.5-1.5L12 22l1.5-1.5L15 22l1.5-1.5L18 22l1.5-1.5L21 22V2l-1.5 1.5L18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2 4.5 3.5 3 2v20z"/></svg></div>
+                <div class="expense-text">
+                  <div class="expense-concept">Farmacia del Valle</div>
+                  <div class="expense-date">30/11/2026 20:05</div>
+                </div>
+                <div class="expense-amount">-$419.50</div>
+                <button class="delete-circle">X</button>
+              </div>
+              <div class="expense-loc">
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                <span>Blvd. Independencia, Col. Centro</span>
+              </div>
+              <div class="expense-divider"></div>
+            </article>
+          </div>
+          <nav class="bottom-nav">
+            <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Inicio</div>
+            <div class="nav-item active"><svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>Gastos</div>
+            <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Usuario</div>
+          </nav>
+        </div>
+      </div>
+      <div class="caption"><strong>P-03 · Gastos</strong>Historial con miniatura, fecha, monto, ubicación y eliminación.</div>
+    </div>
+
+    <!-- P-04 Historial vacío -->
+    <div class="prototype">
+      <div class="phone" data-name="p04-historial-vacio">
+        <div class="screen">
+          <div class="statusbar"><span>9:41</span><span class="icons"><span class="dot"></span><span class="dot"></span><span class="bar"></span></span></div>
+          <div class="content">
+            <div class="empty-state">Aún no hay gastos registrados.</div>
+          </div>
+          <nav class="bottom-nav">
+            <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Inicio</div>
+            <div class="nav-item active"><svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>Gastos</div>
+            <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Usuario</div>
+          </nav>
+        </div>
+      </div>
+      <div class="caption"><strong>P-04 · Gastos vacío</strong>Estado sin gastos registrados.</div>
+    </div>
+
+    <!-- P-05 Usuarios -->
+    <div class="prototype">
+      <div class="phone" data-name="p05-usuarios">
+        <div class="screen">
+          <div class="statusbar"><span>9:41</span><span class="icons"><span class="dot"></span><span class="dot"></span><span class="bar"></span></span></div>
+          <div class="content users">
+            <div class="label">Selecciona el usuario activo</div>
+            <div class="spinner-field"><span>Ana</span><span class="chevron">▾</span></div>
+            <button class="btn btn-blue">Agregar usuario</button>
+            <button class="btn btn-gray">Editar mis datos</button>
+            <button class="btn btn-red">Eliminar mi usuario</button>
+          </div>
+          <nav class="bottom-nav">
+            <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Inicio</div>
+            <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>Gastos</div>
+            <div class="nav-item active"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Usuario</div>
+          </nav>
+        </div>
+      </div>
+      <div class="caption"><strong>P-05 · Usuarios</strong>Selección, alta, edición y eliminación de perfiles.</div>
+    </div>
+
+    <!-- P-06 Nuevo gasto -->
+    <div class="prototype">
+      <div class="phone" data-name="p06-nuevo-gasto">
+        <div class="screen">
+          <div class="statusbar"><span>9:41</span><span class="icons"><span class="dot"></span><span class="dot"></span><span class="bar"></span></span></div>
+          <div class="content expense-form">
+            <div class="form-title">Nuevo gasto</div>
+            <div class="ticket-preview">
+              <div class="receipt">
+                <div class="receipt-head">SÚPER LA ESQUINA</div>
+                <div class="receipt-sub">Ticket de compra</div>
+                <div class="receipt-line"><span>Leche</span><i></i></div>
+                <div class="receipt-line"><span>Pan</span><i></i></div>
+                <div class="receipt-line"><span>Frutas</span><i></i></div>
+                <div class="receipt-total"><span>TOTAL</span><span>$245.50</span></div>
+                <div class="receipt-barcode"></div>
+              </div>
+            </div>
+            <div class="form-label">Concepto / Comercio</div>
+            <div class="form-field">Súper La Esquina</div>
+            <div class="form-label">Monto</div>
+            <div class="form-field active">245.50</div>
+            <div class="location-row">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              <span>Av. Juárez, Centro</span>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-gray">Cancelar</button>
+              <button class="btn btn-blue">Guardar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="caption"><strong>P-06 · Nuevo gasto</strong>Formulario con vista previa, concepto, monto y ubicación.</div>
+    </div>
+
+    <!-- P-07 Diálogo saldo -->
+    <div class="prototype">
+      <div class="phone" data-name="p07-dialogo-saldo">
+        <div class="screen">
+          <div class="statusbar"><span>9:41</span><span class="icons"><span class="dot"></span><span class="dot"></span><span class="bar"></span></span></div>
+          <div class="dialog-bg">
+            <div class="content home" style="height:100%">
+              <div class="balance-card">
+                <div class="balance-user">Usuario: Ana</div>
+                <div class="balance-label">Dinero disponible</div>
+                <div class="balance-amount">$4,250.00</div>
+                <div class="balance-summary">3 gastos | Gastado: $750.00</div>
+              </div>
+            </div>
+            <div class="scrim"></div>
+            <div class="dialog">
+              <div class="dialog-title">Agregar saldo a favor</div>
+              <div class="dialog-body">
+                <div class="form-label">Monto a agregar</div>
+                <div class="form-field">0.00</div>
+              </div>
+              <div class="dialog-actions">
+                <button class="btn">Cancelar</button>
+                <button class="btn strong">Agregar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="caption"><strong>P-07 · Agregar saldo</strong>Diálogo para incrementar el saldo base del usuario.</div>
+    </div>
+
+    <!-- P-08 Diálogo usuario -->
+    <div class="prototype">
+      <div class="phone" data-name="p08-dialogo-usuario">
+        <div class="screen">
+          <div class="statusbar"><span>9:41</span><span class="icons"><span class="dot"></span><span class="dot"></span><span class="bar"></span></span></div>
+          <div class="dialog-bg">
+            <div class="content users" style="height:100%">
+              <div class="label">Selecciona el usuario activo</div>
+              <div class="spinner-field"><span>Ana</span><span class="chevron">▾</span></div>
+              <button class="btn btn-blue">Agregar usuario</button>
+              <button class="btn btn-gray">Editar mis datos</button>
+              <button class="btn btn-red">Eliminar mi usuario</button>
+            </div>
+            <div class="scrim"></div>
+            <div class="dialog">
+              <div class="dialog-title">Agregar usuario</div>
+              <div class="dialog-body">
+                <div class="form-label">Nombre</div>
+                <div class="form-field">Ana</div>
+                <div class="form-label">Correo</div>
+                <div class="form-field hint">ana@correo.com</div>
+              </div>
+              <div class="dialog-actions">
+                <button class="btn">Cancelar</button>
+                <button class="btn strong">Guardar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="caption"><strong>P-08 · Usuario</strong>Alta y edición de nombre y correo.</div>
+    </div>
+
+    <!-- P-09 Diálogo foto -->
+    <div class="prototype">
+      <div class="phone" data-name="p09-dialogo-foto">
+        <div class="screen">
+          <div class="statusbar"><span>9:41</span><span class="icons"><span class="dot"></span><span class="dot"></span><span class="bar"></span></span></div>
+          <div class="dialog-bg">
+            <div class="content history" style="height:100%"></div>
+            <div class="scrim"></div>
+            <div class="dialog dialog-photo">
+              <div class="dialog-title">Foto del ticket</div>
+              <div class="photo">
+                <div class="receipt">
+                  <div class="receipt-head">SÚPER LA ESQUINA</div>
+                  <div class="receipt-sub">Ticket de compra</div>
+                  <div class="receipt-line"><span>Leche</span><i></i></div>
+                  <div class="receipt-line"><span>Pan</span><i></i></div>
+                  <div class="receipt-line"><span>Frutas</span><i></i></div>
+                  <div class="receipt-total"><span>TOTAL</span><span>$245.50</span></div>
+                  <div class="receipt-barcode"></div>
+                </div>
+              </div>
+              <button class="btn btn-blue">Cerrar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="caption"><strong>P-09 · Foto del ticket</strong>Vista ampliada de la fotografía asociada al gasto.</div>
+    </div>
+
+    <!-- P-10 Diálogo eliminar -->
+    <div class="prototype">
+      <div class="phone" data-name="p10-dialogo-eliminar">
+        <div class="screen">
+          <div class="statusbar"><span>9:41</span><span class="icons"><span class="dot"></span><span class="dot"></span><span class="bar"></span></span></div>
+          <div class="dialog-bg">
+            <div class="content history" style="height:100%">
+              <article class="expense">
+                <div class="expense-main">
+                  <div class="thumb photo"><div class="mini-ticket"><i></i><i></i><i></i><i></i><i></i></div></div>
+                  <div class="expense-text">
+                    <div class="expense-concept">Súper La Esquina</div>
+                    <div class="expense-date">01/12/2026 18:30</div>
+                  </div>
+                  <div class="expense-amount">-$245.50</div>
+                  <button class="delete-circle">X</button>
+                </div>
+                <div class="expense-loc">
+                  <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                  <span>Av. Juárez, Centro</span>
+                </div>
+                <div class="expense-divider"></div>
+              </article>
+            </div>
+            <div class="scrim"></div>
+            <div class="dialog">
+              <div class="dialog-title">Eliminar gasto</div>
+              <div class="dialog-body">
+                <div class="dialog-message">¿Seguro que quieres eliminar el gasto Súper La Esquina?</div>
+              </div>
+              <div class="dialog-actions">
+                <button class="btn">Cancelar</button>
+                <button class="btn danger strong">Eliminar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="caption"><strong>P-10 · Eliminar gasto</strong>Confirmación antes de borrar el registro y su fotografía.</div>
+    </div>
+  </div>
+
+  <p class="note">Los prototipos respetan los textos, la paleta y la jerarquía de los layouts implementados. El icono utilizado es el recurso real de la aplicación. Las fotografías de tickets son ilustraciones de muestra.</p>
+</body>
+</html>

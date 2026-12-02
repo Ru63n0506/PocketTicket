@@ -1,0 +1,30 @@
+flowchart TB
+    subgraph PRESENTACION[Capa de presentación]
+        direction LR
+        S[SplashActivity] --> M[MainActivity]
+        M --> IF[InicioFragment]
+        M --> HF[HistorialFragment]
+        M --> UF[UsuariosFragment]
+        IF --> NGA[NuevoGastoActivity]
+        HF --> GA[GastoAdapter]
+    end
+
+    subgraph DOMINIO[Capa de dominio]
+        direction LR
+        US[Usuario]
+        GA2[Gasto]
+    end
+
+    subgraph DATOS[Capa de datos y utilidades]
+        direction LR
+        DB[DatabaseHelper]
+        SES[Sesion]
+        FU[FotoUtils]
+        IU[ImagenUtils]
+        UH[UbicacionHelper]
+        MO[Montos]
+    end
+
+    PRESENTACION --> DOMINIO
+    PRESENTACION --> DATOS
+    DATOS --> DB

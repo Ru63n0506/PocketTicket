@@ -1,0 +1,13 @@
+flowchart TD
+    I([Inicio]) --> A[Tomar foto]
+    I --> B[Gasto manual]
+    A --> C[Validar permiso y abrir cámara]
+    C --> D[Formulario con vista previa]
+    B --> E[Formulario sin foto]
+    D --> F[Capturar concepto, monto y ubicación]
+    E --> F
+    F --> G{Validar datos y saldo}
+    G -- Error --> F
+    G -- Correcto --> H[Guardar gasto]
+    H --> J[Actualizar panel e historial]
+    J --> K([Fin])

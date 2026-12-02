@@ -1,0 +1,20 @@
+erDiagram
+    USUARIOS ||--o{ GASTOS : "registra"
+
+    USUARIOS {
+        INTEGER id PK "Identificador"
+        TEXT nombre "Nombre del perfil"
+        TEXT correo "Correo opcional"
+        REAL saldo "Saldo base"
+        TEXT creado_en "Milisegundos epoch"
+    }
+
+    GASTOS {
+        INTEGER id PK "Identificador"
+        TEXT concepto "Comercio o descripción"
+        REAL monto "Monto del gasto"
+        TEXT fecha "dd/MM/yyyy HH:mm"
+        TEXT imagen_uri "URI de la fotografía"
+        TEXT ubicacion "Dirección o coordenadas"
+        INTEGER usuario_id FK "Usuario propietario"
+    }

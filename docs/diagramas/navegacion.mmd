@@ -1,0 +1,14 @@
+flowchart TD
+    S([SplashActivity]) --> M[MainActivity]
+    M --> I[Inicio]
+    M --> H[Gastos]
+    M --> U[Usuario]
+
+    I --> N[Nuevo gasto]
+    I --> D1[Diálogo de saldo]
+
+    H --> D2[Diálogo de foto]
+    H --> D3[Confirmar eliminación]
+
+    U --> D4[Diálogo de usuario]
+    U --> D5[Confirmar eliminación de usuario]

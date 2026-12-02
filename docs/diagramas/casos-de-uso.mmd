@@ -1,0 +1,29 @@
+flowchart LR
+    U[Usuario]
+    CAM[Cámara del dispositivo]
+    LOC[Servicio de ubicación]
+
+    subgraph APP[PocketTicket]
+        direction TB
+        R1([Registrar gasto con ticket])
+        R2([Registrar gasto manual])
+        R3([Agregar saldo])
+        R4([Consultar historial])
+        R5([Ver foto del ticket])
+        R6([Eliminar gasto])
+        R7([Gestionar usuarios])
+        R8([Cambiar usuario])
+    end
+
+    U --> R1
+    U --> R2
+    U --> R3
+    U --> R4
+    U --> R5
+    U --> R6
+    U --> R7
+    U --> R8
+    R1 --> CAM
+    R1 --> LOC
+    R2 --> LOC
+    R7 -.-> R8

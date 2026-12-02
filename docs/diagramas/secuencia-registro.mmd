@@ -1,0 +1,22 @@
+sequenceDiagram
+    actor U as Usuario
+    participant IF as InicioFragment
+    participant CAM as Cámara
+    participant NGA as NuevoGastoActivity
+    participant UH as UbicacionHelper
+    participant DB as DatabaseHelper
+
+    U->>IF: Toca Tomar foto
+    IF->>CAM: Abre cámara con URI de FileProvider
+    CAM-->>IF: Fotografía guardada
+    IF->>NGA: Abre formulario con URI y ruta
+    NGA->>UH: Solicita ubicación
+    UH-->>NGA: Dirección o coordenadas
+    U->>NGA: Captura concepto y monto
+    U->>NGA: Toca Guardar
+    NGA->>DB: insertarGasto(usuario, concepto, monto, fecha, foto, ubicación)
+    DB-->>NGA: Identificador del gasto
+    NGA-->>U: Gasto guardado
+    NGA-->>IF: finish()
+    IF->>DB: Consulta saldo y total gastado
+    DB-->>IF: Datos actualizados

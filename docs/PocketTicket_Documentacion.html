@@ -1,0 +1,3214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PocketTicket · Documentación de Sistemas</title>
+<style>
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: Roboto, "Segoe UI", Arial, sans-serif;
+    color: #1d2733;
+    font-size: 10.2pt;
+    line-height: 1.55;
+    background: #e9eef4;
+  }
+  .document {
+    max-width: 980px;
+    margin: 32px auto;
+    background: #fff;
+    padding: 48px 56px;
+    box-shadow: 0 12px 40px rgba(20, 38, 60, .16);
+  }
+  h1, h2, h3, h4 {
+    color: #12324d;
+    line-height: 1.25;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  h1 {
+    font-size: 21pt;
+    margin: 0 0 8mm;
+    padding-bottom: 3mm;
+    border-bottom: 3px solid #2196F3;
+  }
+  h2 {
+    font-size: 14.5pt;
+    margin: 8mm 0 3mm;
+    padding-left: 3mm;
+    border-left: 4px solid #2196F3;
+  }
+  h3 {
+    font-size: 11.8pt;
+    margin: 6mm 0 2mm;
+    color: #1f4d73;
+  }
+  h4 { font-size: 10.5pt; margin: 4mm 0 1.5mm; }
+  p { margin: 0 0 2.6mm; text-align: justify; }
+  ul, ol { margin: 0 0 3mm 5mm; padding-left: 4mm; }
+  li { margin-bottom: 1.2mm; }
+  strong { color: #12324d; }
+  a { color: #1565C0; text-decoration: none; }
+  code {
+    font-family: "JetBrains Mono", "Consolas", "Liberation Mono", monospace;
+    font-size: 8.7pt;
+    background: #eef4fa;
+    color: #0d3b5c;
+    padding: 0.4mm 1.2mm;
+    border-radius: 1.2mm;
+  }
+  pre {
+    background: #f4f7fa;
+    border: 1px solid #d8e2ec;
+    border-left: 4px solid #2196F3;
+    padding: 3mm 4mm;
+    overflow: hidden;
+    white-space: pre-wrap;
+    word-break: break-word;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    margin: 0 0 4mm;
+    font-size: 8.1pt;
+    line-height: 1.45;
+  }
+  pre code { background: transparent; padding: 0; color: #17324a; font-size: inherit; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2mm 0 5mm;
+    font-size: 8.5pt;
+    line-height: 1.38;
+    page-break-inside: auto;
+  }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  th, td {
+    border: 1px solid #cfdae4;
+    padding: 1.6mm 2mm;
+    vertical-align: top;
+  }
+  th {
+    background: #e3f2fd;
+    color: #103a5c;
+    text-align: left;
+    font-weight: 700;
+  }
+  tbody tr:nth-child(even) { background: #fafcfe; }
+  blockquote {
+    margin: 3mm 0;
+    padding: 3mm 4mm;
+    background: #e8f4fd;
+    border-left: 4px solid #2196F3;
+    color: #23455f;
+  }
+  figure {
+    margin: 4mm 0 6mm;
+    text-align: center;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  figure img {
+    max-width: 100%;
+    max-height: 178mm;
+    width: auto;
+    height: auto;
+  }
+  figure figcaption {
+    margin-top: 2mm;
+    font-size: 8.4pt;
+    color: #587087;
+    font-style: italic;
+    text-align: center;
+  }
+  .prototype-figure {
+    display: inline-block;
+    width: 48.5%;
+    margin: 0 0 7mm;
+    vertical-align: top;
+  }
+  .prototype-figure img {
+    width: 66mm;
+    max-width: 100%;
+    border: 1px solid #e1e8ef;
+    border-radius: 2mm;
+    background: #fff;
+  }
+  .prototype-figure figcaption {
+    width: 82%;
+    margin: 2mm auto 0;
+    font-size: 8pt;
+  }
+  .color-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2mm;
+    justify-content: center;
+    margin: 2mm 0;
+  }
+  .color-strip span {
+    display: inline-block;
+    padding: 1.5mm 2.5mm;
+    border-radius: 1.2mm;
+    color: #fff;
+    font-size: 7.4pt;
+    font-weight: 700;
+    min-width: 22mm;
+    text-align: center;
+  }
+  .chapter {
+    page-break-before: always;
+    break-before: page;
+  }
+  .chapter:first-of-type {
+    page-break-before: auto;
+    break-before: auto;
+  }
+  .cover {
+    min-height: 247mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    break-after: page;
+  }
+  .cover-band {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 3mm;
+    border-bottom: 2px solid #2196F3;
+    color: #1565C0;
+    font-size: 8.4pt;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+  .cover-band .brand {
+    display: flex;
+    align-items: center;
+    gap: 2.5mm;
+    color: #12324d;
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 10pt;
+  }
+  .cover-band img { width: 9mm; height: 9mm; border-radius: 2mm; }
+  .cover-main {
+    display: flex;
+    align-items: center;
+    gap: 12mm;
+    flex: 1;
+    padding: 8mm 0;
+  }
+  .cover-copy { flex: 1.15; }
+  .eyebrow {
+    margin: 0 0 2mm;
+    color: #2196F3;
+    font-size: 9.2pt;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+  }
+  .cover h1 {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 42pt;
+    line-height: 1;
+    letter-spacing: -1.2px;
+    color: #0f2d45;
+  }
+  .cover-subtitle {
+    margin: 4mm 0 5mm;
+    font-size: 16pt;
+    line-height: 1.2;
+    color: #1d5f91;
+    font-weight: 500;
+  }
+  .cover-desc {
+    margin: 0;
+    font-size: 10.4pt;
+    color: #43576a;
+    max-width: 115mm;
+    text-align: left;
+  }
+  .cover-meta {
+    display: grid;
+    grid-template-columns: 34mm 1fr;
+    gap: 1.5mm 4mm;
+    margin-top: 9mm;
+    font-size: 8.6pt;
+    color: #43576a;
+  }
+  .cover-meta dt { font-weight: 700; color: #12324d; }
+  .cover-meta dd { margin: 0; }
+  .cover-visual {
+    flex: .85;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .cover-visual .phone-shot {
+    width: 66mm;
+    border-radius: 8mm;
+    box-shadow: 0 10mm 25mm rgba(16, 50, 77, .28);
+    border: 1px solid #dbe6ef;
+  }
+  .cover-footer {
+    padding-top: 4mm;
+    border-top: 1px solid #cfdae4;
+    color: #6a7d8f;
+    font-size: 8.3pt;
+    display: flex;
+    justify-content: space-between;
+  }
+  .toc {
+    page-break-after: always;
+    break-after: page;
+  }
+  .toc h1 {
+    margin-bottom: 6mm;
+  }
+  .toc-list {
+    columns: 2;
+    column-gap: 12mm;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 8.7pt;
+  }
+  .toc-list li {
+    margin: 0 0 1.5mm;
+    break-inside: avoid;
+  }
+  .toc-level-1 {
+    margin-top: 4mm !important;
+    font-weight: 700;
+    color: #12324d;
+    border-bottom: 1px solid #dbe6ef;
+    padding-bottom: 1mm;
+  }
+  .toc-level-1:first-child { margin-top: 0 !important; }
+  .toc-level-2 { padding-left: 4mm; }
+  .toc-level-2 a { color: #43576a; }
+  .doc-note {
+    margin-top: 4mm;
+    padding: 3mm 4mm;
+    background: #f4f7fa;
+    border: 1px solid #d8e2ec;
+    color: #536a7e;
+    font-size: 8.2pt;
+  }
+  @media print {
+    body { background: #fff; font-size: 10pt; }
+    .document { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+    .no-print { display: none; }
+    .cover { min-height: 250mm; }
+  }
+  @media screen {
+    .prototype-figure img { width: 300px; }
+  }
+</style>
+</head>
+<body>
+<div class="document">
+
+  <section class="cover">
+    <div class="cover-band">
+      <span class="brand"><img src="assets/icono.png" alt=""> PocketTicket</span>
+      <span>Documentación de Sistemas</span>
+    </div>
+    <div class="cover-main">
+      <div class="cover-copy">
+        <p class="eyebrow">Aplicación móvil Android</p>
+        <h1>PocketTicket</h1>
+        <p class="cover-subtitle">Control personal de gastos y tickets</p>
+        <p class="cover-desc">Documento de requerimientos, prototipos de interfaz, código fuente y modelo de base de datos. Elaborado a partir del código fuente del proyecto y de la versión <strong>1.0</strong> de la aplicación.</p>
+        <dl class="cover-meta">
+          <dt>Proyecto</dt><dd>PocketTicket</dd>
+          <dt>Paquete</dt><dd><code>com.app.pocketticket</code></dd>
+          <dt>Plataforma</dt><dd>Android 7.0+ · API 24–34</dd>
+          <dt>Lenguaje</dt><dd>Java · Gradle 8.7 · AGP 8.5.2</dd>
+          <dt>Base de datos</dt><dd>SQLite · <code>pocketticket.db</code> · versión 4</dd>
+          <dt>Repositorio</dt><dd><code>github.com/Ru63n0506/PocketTicket</code></dd>
+          <dt>Commit base</dt><dd><code>0b91a24</code></dd>
+        </dl>
+      </div>
+      <div class="cover-visual">
+        <img class="phone-shot" src="assets/pantallas/p02-inicio.png" alt="Pantalla de inicio de PocketTicket">
+      </div>
+    </div>
+    <div class="cover-footer">
+      <span>Versión 1.0 · 1 de diciembre de 2026</span>
+      <span>Documento técnico de entrega</span>
+    </div>
+  </section>
+
+  <section class="toc">
+    <h1>Contenido</h1>
+    <ul class="toc-list"><li class="toc-level-1"><a href="#1-documento-de-requerimientos">1. Documento de Requerimientos</a></li><li class="toc-level-2"><a href="#1-1-introduccion">1.1. Introducción</a></li><li class="toc-level-2"><a href="#1-2-descripcion-general-del-producto">1.2. Descripción general del producto</a></li><li class="toc-level-2"><a href="#1-3-requerimientos-funcionales">1.3. Requerimientos funcionales</a></li><li class="toc-level-2"><a href="#1-4-requerimientos-no-funcionales">1.4. Requerimientos no funcionales</a></li><li class="toc-level-2"><a href="#1-5-reglas-de-negocio">1.5. Reglas de negocio</a></li><li class="toc-level-2"><a href="#1-6-casos-de-uso">1.6. Casos de uso</a></li><li class="toc-level-2"><a href="#1-7-diagrama-de-casos-de-uso">1.7. Diagrama de casos de uso</a></li><li class="toc-level-2"><a href="#1-8-matriz-de-trazabilidad">1.8. Matriz de trazabilidad</a></li><li class="toc-level-2"><a href="#1-9-fuera-de-alcance">1.9. Fuera de alcance</a></li><li class="toc-level-2"><a href="#1-10-criterios-generales-de-aceptacion">1.10. Criterios generales de aceptación</a></li><li class="toc-level-1"><a href="#2-prototipos-de-interfaz">2. Prototipos de Interfaz</a></li><li class="toc-level-2"><a href="#2-1-objetivo">2.1. Objetivo</a></li><li class="toc-level-2"><a href="#2-2-principios-de-diseno">2.2. Principios de diseño</a></li><li class="toc-level-2"><a href="#2-3-sistema-de-diseno">2.3. Sistema de diseño</a></li><li class="toc-level-2"><a href="#2-4-mapa-de-navegacion">2.4. Mapa de navegación</a></li><li class="toc-level-2"><a href="#2-5-inventario-de-pantallas">2.5. Inventario de pantallas</a></li><li class="toc-level-2"><a href="#2-6-prototipos-por-pantalla">2.6. Prototipos por pantalla</a></li><li class="toc-level-2"><a href="#2-7-flujo-de-registro-de-un-gasto">2.7. Flujo de registro de un gasto</a></li><li class="toc-level-2"><a href="#2-8-estados-mensajes-y-retroalimentacion">2.8. Estados, mensajes y retroalimentación</a></li><li class="toc-level-2"><a href="#2-9-accesibilidad-y-adaptacion">2.9. Accesibilidad y adaptación</a></li><li class="toc-level-2"><a href="#2-10-notas-de-implementacion">2.10. Notas de implementación</a></li><li class="toc-level-1"><a href="#3-codigo-fuente">3. Código Fuente</a></li><li class="toc-level-2"><a href="#3-1-informacion-del-proyecto">3.1. Información del proyecto</a></li><li class="toc-level-2"><a href="#3-2-estructura-del-repositorio">3.2. Estructura del repositorio</a></li><li class="toc-level-2"><a href="#3-3-arquitectura-general">3.3. Arquitectura general</a></li><li class="toc-level-2"><a href="#3-4-tecnologias-y-dependencias">3.4. Tecnologías y dependencias</a></li><li class="toc-level-2"><a href="#3-5-configuracion-de-compilacion">3.5. Configuración de compilación</a></li><li class="toc-level-2"><a href="#3-6-descripcion-de-clases">3.6. Descripción de clases</a></li><li class="toc-level-2"><a href="#3-7-flujos-de-ejecucion">3.7. Flujos de ejecución</a></li><li class="toc-level-2"><a href="#3-8-persistencia-y-archivos">3.8. Persistencia y archivos</a></li><li class="toc-level-2"><a href="#3-9-manejo-de-permisos-y-ubicacion">3.9. Manejo de permisos y ubicación</a></li><li class="toc-level-2"><a href="#3-10-validaciones-y-manejo-de-errores">3.10. Validaciones y manejo de errores</a></li><li class="toc-level-2"><a href="#3-11-compilacion-y-ejecucion">3.11. Compilación y ejecución</a></li><li class="toc-level-2"><a href="#3-12-inventario-de-archivos-fuente">3.12. Inventario de archivos fuente</a></li><li class="toc-level-2"><a href="#3-13-limitaciones-tecnicas-y-mejoras-sugeridas">3.13. Limitaciones técnicas y mejoras sugeridas</a></li><li class="toc-level-1"><a href="#4-modelo-de-base-de-datos">4. Modelo de Base de Datos</a></li><li class="toc-level-2"><a href="#4-1-introduccion">4.1. Introducción</a></li><li class="toc-level-2"><a href="#4-2-modelo-conceptual">4.2. Modelo conceptual</a></li><li class="toc-level-2"><a href="#4-3-modelo-relacional">4.3. Modelo relacional</a></li><li class="toc-level-2"><a href="#4-4-diccionario-de-datos-detallado">4.4. Diccionario de datos detallado</a></li><li class="toc-level-2"><a href="#4-5-ddl-de-creacion">4.5. DDL de creación</a></li><li class="toc-level-2"><a href="#4-6-indices">4.6. Índices</a></li><li class="toc-level-2"><a href="#4-7-restricciones-e-integridad">4.7. Restricciones e integridad</a></li><li class="toc-level-2"><a href="#4-8-normalizacion">4.8. Normalización</a></li><li class="toc-level-2"><a href="#4-9-migraciones-y-versionado">4.9. Migraciones y versionado</a></li><li class="toc-level-2"><a href="#4-10-operaciones-y-consultas">4.10. Operaciones y consultas</a></li><li class="toc-level-2"><a href="#4-11-datos-iniciales">4.11. Datos iniciales</a></li><li class="toc-level-2"><a href="#4-12-almacenamiento-complementario">4.12. Almacenamiento complementario</a></li><li class="toc-level-2"><a href="#4-13-respaldo-recuperacion-y-privacidad">4.13. Respaldo, recuperación y privacidad</a></li><li class="toc-level-2"><a href="#4-14-consultas-de-verificacion">4.14. Consultas de verificación</a></li><li class="toc-level-2"><a href="#4-15-observaciones-y-mejoras-sugeridas">4.15. Observaciones y mejoras sugeridas</a></li></ul>
+    <div class="doc-note">
+      <strong>Nota de alcance.</strong> Este documento describe la versión del código disponible en el commit <code>0b91a24</code>. Los prototipos son representaciones de alta fidelidad construidas a partir de los layouts XML y no sustituyen una captura de un dispositivo real. Las secciones 1 a 4 corresponden a los entregables solicitados: requerimientos, prototipos, código fuente y modelo de base de datos.
+    </div>
+  </section>
+<section class="chapter"><h1 id="1-documento-de-requerimientos">1. Documento de Requerimientos</h1>
+<h2 id="1-1-introduccion">1.1. Introducción</h2>
+<h3>1.1.1. Propósito</h3>
+<p>Este documento define los requerimientos funcionales y no funcionales de <strong>PocketTicket</strong>, una aplicación móvil Android para el control personal de gastos a partir de tickets o comprobantes. El documento sirve como referencia para el desarrollo, la validación y la entrega del proyecto, y describe qué debe hacer el sistema, bajo qué reglas y con qué restricciones técnicas.</p>
+<h3>1.1.2. Alcance</h3>
+<p>PocketTicket permite administrar varios perfiles de usuario en un mismo dispositivo, registrar gastos manuales o mediante una fotografía del ticket, consultar el historial, eliminar gastos, agregar saldo y asociar una ubicación aproximada a cada gasto. La información se almacena localmente en una base de datos SQLite y las fotografías permanecen en el almacenamiento privado de la aplicación.</p>
+<p>El sistema no incluye autenticación remota, sincronización en la nube, edición de gastos ya registrados, exportación de reportes ni integración con servicios bancarios.</p>
+<h3>1.1.3. Definiciones y acrónimos</h3>
+<table>
+<thead>
+<tr>
+<th>Término</th>
+<th>Definición</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Gasto</strong></td>
+<td>Registro de una erogación compuesta por concepto, monto, fecha, fotografía opcional y ubicación opcional.</td>
+</tr>
+<tr>
+<td><strong>Ticket</strong></td>
+<td>Fotografía o comprobante asociado a un gasto.</td>
+</tr>
+<tr>
+<td><strong>Saldo base</strong></td>
+<td>Cantidad asignada al usuario mediante el campo <code>saldo</code>. Se incrementa con la acción “Agregar saldo”.</td>
+</tr>
+<tr>
+<td><strong>Saldo disponible</strong></td>
+<td>Resultado de <code>saldo base - suma de gastos del usuario</code>. Es el valor que se muestra en la pantalla de inicio.</td>
+</tr>
+<tr>
+<td><strong>Usuario activo</strong></td>
+<td>Perfil seleccionado en la pestaña Usuario. Sus gastos y su saldo son los que se muestran en la aplicación.</td>
+</tr>
+<tr>
+<td><strong>Pantalla recargable</strong></td>
+<td>Interfaz que implementa la operación <code>recargar()</code> para actualizar sus datos cuando cambia el usuario o se registra un gasto.</td>
+</tr>
+<tr>
+<td><strong>SQLite</strong></td>
+<td>Motor de base de datos embebido utilizado por Android para la persistencia local.</td>
+</tr>
+<tr>
+<td><strong>FileProvider</strong></td>
+<td>Componente de Android que permite compartir de forma segura un archivo propio con la aplicación de cámara.</td>
+</tr>
+<tr>
+<td><strong>RF / RNF / RN</strong></td>
+<td>Requerimiento funcional, requerimiento no funcional y regla de negocio, respectivamente.</td>
+</tr>
+</tbody></table>
+<h3>1.1.4. Referencias</h3>
+<ul>
+<li>Código fuente del repositorio: <code>https://github.com/Ru63n0506/PocketTicket</code>.</li>
+<li>Documentación de Android: <code>https://developer.android.com</code>.</li>
+<li>Especificación de SQLite: <code>https://www.sqlite.org</code>.</li>
+<li>Material Components for Android: <code>https://m3.material.io</code>.</li>
+</ul>
+<h2 id="1-2-descripcion-general-del-producto">1.2. Descripción general del producto</h2>
+<h3>1.2.1. Perspectiva</h3>
+<p>PocketTicket es una aplicación móvil nativa desarrollada en Java para Android. Está pensada para usarse sin conexión y para funcionar como un registro personal de gastos. La aplicación adopta una arquitectura de una actividad principal con tres fragmentos navegables mediante una barra inferior, más una actividad independiente para capturar un gasto.</p>
+<p>La información se separa por usuario. Cada perfil tiene su propio saldo base, su propio historial y su propia selección de fotografías. El usuario activo se conserva en <code>SharedPreferences</code> para que la aplicación recuerde el último perfil utilizado.</p>
+<h3>1.2.2. Funciones principales</h3>
+<ul>
+<li>Mostrar un resumen del saldo disponible, la cantidad de gastos y el total gastado del usuario activo.</li>
+<li>Registrar un gasto manual con concepto, monto y ubicación opcional.</li>
+<li>Registrar un gasto a partir de una fotografía del ticket.</li>
+<li>Consultar los gastos más recientes del usuario activo.</li>
+<li>Ver la fotografía asociada a un gasto.</li>
+<li>Eliminar un gasto y su fotografía.</li>
+<li>Agregar saldo a favor al usuario activo.</li>
+<li>Crear, seleccionar, editar y eliminar perfiles de usuario.</li>
+<li>Obtener la ubicación aproximada del dispositivo para asociarla al gasto.</li>
+<li>Conservar la información localmente entre sesiones.</li>
+</ul>
+<h3>1.2.3. Usuarios objetivo</h3>
+<table>
+<thead>
+<tr>
+<th>Actor</th>
+<th>Descripción</th>
+<th>Necesidad principal</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Persona usuaria</strong></td>
+<td>Persona que registra sus gastos diarios en el dispositivo.</td>
+<td>Anotar gastos rápidamente, consultar su saldo y conservar sus tickets.</td>
+</tr>
+<tr>
+<td><strong>Hogar o grupo familiar</strong></td>
+<td>Varias personas que comparten un mismo dispositivo.</td>
+<td>Separar los gastos por perfil sin necesidad de cuentas en línea.</td>
+</tr>
+<tr>
+<td><strong>Estudiante o profesionista</strong></td>
+<td>Persona que necesita controlar un presupuesto pequeño.</td>
+<td>Visualizar cuánto dinero le queda y en qué lo ha gastado.</td>
+</tr>
+</tbody></table>
+<h3>1.2.4. Restricciones</h3>
+<ul>
+<li>La aplicación funciona únicamente en Android 7.0 (API 24) o superior.</li>
+<li>La interfaz está diseñada para orientación vertical.</li>
+<li>El almacenamiento es local; no existe un servidor ni una API remota.</li>
+<li>La cámara y la ubicación dependen de los permisos y del hardware del dispositivo.</li>
+<li>La aplicación no procesa pagos ni se conecta a entidades financieras.</li>
+<li>La fotografía del ticket se guarda en el almacenamiento privado de la aplicación, no en la galería pública.</li>
+<li>El historial visible se limita a los 100 gastos más recientes del usuario activo.</li>
+</ul>
+<h3>1.2.5. Suposiciones y dependencias</h3>
+<ul>
+<li>El dispositivo cuenta con Android 7.0 o superior y con espacio suficiente para la base de datos y las fotografías.</li>
+<li>Para capturar tickets se requiere una aplicación de cámara compatible con <code>ACTION_IMAGE_CAPTURE</code> o con el contrato <code>TakePicture</code>.</li>
+<li>Para mostrar una dirección legible se utiliza el geocodificador del sistema; si no está disponible, se muestran las coordenadas.</li>
+<li>El usuario otorga los permisos de cámara y ubicación cuando los necesita; si los rechaza, la aplicación sigue funcionando con funciones limitadas.</li>
+</ul>
+<h2 id="1-3-requerimientos-funcionales">1.3. Requerimientos funcionales</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Nombre</th>
+<th>Descripción</th>
+<th>Actor</th>
+<th>Prioridad</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>RF-01</strong></td>
+<td>Arranque con pantalla de carga</td>
+<td>Al iniciar, mostrar una pantalla azul con el icono, el nombre PocketTicket y un indicador de progreso durante 3500 ms; después abrir la pantalla principal.</td>
+<td>Sistema</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td><strong>RF-02</strong></td>
+<td>Panel de inicio</td>
+<td>Mostrar el nombre del usuario activo, el saldo disponible, la cantidad de gastos y el total gastado.</td>
+<td>Usuario</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td><strong>RF-03</strong></td>
+<td>Agregar saldo</td>
+<td>Permitir ingresar un monto mayor a cero y sumarlo al saldo base del usuario activo.</td>
+<td>Usuario</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td><strong>RF-04</strong></td>
+<td>Captura de ticket</td>
+<td>Solicitar permiso de cámara, abrir la cámara del dispositivo, crear un archivo temporal y continuar al formulario de gasto con la fotografía capturada.</td>
+<td>Usuario</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td><strong>RF-05</strong></td>
+<td>Gasto manual</td>
+<td>Abrir el formulario de nuevo gasto sin fotografía cuando el usuario elige “Gasto manual”.</td>
+<td>Usuario</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td><strong>RF-06</strong></td>
+<td>Registro de gasto</td>
+<td>Guardar concepto, monto, fecha, fotografía opcional y ubicación opcional en la base de datos del usuario activo.</td>
+<td>Usuario</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td><strong>RF-07</strong></td>
+<td>Validación de saldo</td>
+<td>Impedir que un gasto supere el saldo disponible del usuario y mostrar el monto disponible en el mensaje de error.</td>
+<td>Sistema</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td><strong>RF-08</strong></td>
+<td>Historial de gastos</td>
+<td>Mostrar hasta 100 gastos del usuario activo, ordenados del más reciente al más antiguo, con concepto, fecha, monto, miniatura y ubicación.</td>
+<td>Usuario</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td><strong>RF-09</strong></td>
+<td>Visualización de ticket</td>
+<td>Abrir una vista ampliada de la fotografía asociada a un gasto cuando el usuario toca la miniatura o la fila.</td>
+<td>Usuario</td>
+<td>Media</td>
+</tr>
+<tr>
+<td><strong>RF-10</strong></td>
+<td>Eliminación de gasto</td>
+<td>Solicitar confirmación, eliminar el registro y borrar el archivo de imagen asociado.</td>
+<td>Usuario</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td><strong>RF-11</strong></td>
+<td>Alta de usuario</td>
+<td>Crear un perfil con nombre obligatorio y correo opcional, asignarle un saldo inicial de $5,000.00 y activarlo.</td>
+<td>Usuario</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td><strong>RF-12</strong></td>
+<td>Edición de usuario</td>
+<td>Modificar el nombre y el correo del usuario activo.</td>
+<td>Usuario</td>
+<td>Media</td>
+</tr>
+<tr>
+<td><strong>RF-13</strong></td>
+<td>Eliminación de usuario</td>
+<td>Eliminar el usuario activo, sus gastos y sus fotografías, siempre que exista al menos otro usuario.</td>
+<td>Usuario</td>
+<td>Media</td>
+</tr>
+<tr>
+<td><strong>RF-14</strong></td>
+<td>Selección de usuario</td>
+<td>Cambiar el usuario activo mediante un selector y recordar la selección entre sesiones.</td>
+<td>Usuario</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td><strong>RF-15</strong></td>
+<td>Aislamiento por usuario</td>
+<td>Limitar las consultas, los gastos y el saldo al usuario activo; no mezclar información entre perfiles.</td>
+<td>Sistema</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td><strong>RF-16</strong></td>
+<td>Ubicación del gasto</td>
+<td>Obtener la ubicación aproximada con permiso del usuario, geocodificarla a una dirección corta y guardarla con el gasto; si falla, usar coordenadas o dejar el campo vacío.</td>
+<td>Usuario / Sistema</td>
+<td>Media</td>
+</tr>
+<tr>
+<td><strong>RF-17</strong></td>
+<td>Persistencia local</td>
+<td>Guardar usuarios, gastos y configuraciones en el dispositivo y conservarlos al cerrar y volver a abrir la aplicación.</td>
+<td>Sistema</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td><strong>RF-18</strong></td>
+<td>Recarga automática</td>
+<td>Actualizar las pantallas cuando cambia el usuario activo, se registra un gasto o se vuelve a la aplicación.</td>
+<td>Sistema</td>
+<td>Media</td>
+</tr>
+<tr>
+<td><strong>RF-19</strong></td>
+<td>Usuario inicial</td>
+<td>Crear automáticamente un usuario llamado “Usuario principal” con saldo de $5,000.00 cuando la base de datos se crea por primera vez.</td>
+<td>Sistema</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td><strong>RF-20</strong></td>
+<td>Manejo de permisos</td>
+<td>Explicar y solicitar los permisos de cámara y ubicación; si se rechazan, mostrar un mensaje y permitir continuar sin esa función.</td>
+<td>Sistema</td>
+<td>Alta</td>
+</tr>
+</tbody></table>
+<h3>1.3.1. Criterios de aceptación de los requerimientos principales</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Criterio de aceptación</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RF-01</td>
+<td>Al abrir la aplicación se muestra la pantalla de carga y, después de aproximadamente 3.5 segundos, la pantalla principal queda visible.</td>
+</tr>
+<tr>
+<td>RF-02</td>
+<td>El saldo mostrado es igual a <code>saldo base - suma de gastos</code>; la cantidad y el total gastado corresponden al usuario activo.</td>
+</tr>
+<tr>
+<td>RF-03</td>
+<td>Un monto vacío, negativo, cero o no numérico muestra el error “Ingresa un monto válido mayor a 0”; un monto válido aumenta el saldo disponible.</td>
+</tr>
+<tr>
+<td>RF-04</td>
+<td>Si el permiso de cámara se concede, se abre la cámara; si la foto se guarda, el formulario muestra la vista previa.</td>
+</tr>
+<tr>
+<td>RF-06</td>
+<td>Al guardar con concepto y monto válidos, el gasto aparece en el historial y el saldo disponible disminuye.</td>
+</tr>
+<tr>
+<td>RF-07</td>
+<td>Si el monto supera el saldo disponible, el gasto no se guarda y se muestra el saldo disponible.</td>
+</tr>
+<tr>
+<td>RF-08</td>
+<td>El historial muestra como máximo 100 registros y el más reciente aparece primero.</td>
+</tr>
+<tr>
+<td>RF-10</td>
+<td>Al confirmar la eliminación, el gasto desaparece del historial y su fotografía se borra del almacenamiento.</td>
+</tr>
+<tr>
+<td>RF-13</td>
+<td>No es posible eliminar el último usuario; la aplicación muestra “Debe existir al menos un usuario”.</td>
+</tr>
+<tr>
+<td>RF-15</td>
+<td>Al cambiar de usuario, el panel, el historial y los datos mostrados corresponden al nuevo perfil.</td>
+</tr>
+</tbody></table>
+<h2 id="1-4-requerimientos-no-funcionales">1.4. Requerimientos no funcionales</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Categoría</th>
+<th>Requerimiento</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>RNF-01</strong></td>
+<td>Compatibilidad</td>
+<td>Ejecutarse en dispositivos con Android 7.0 (API 24) o superior; compilar y apuntar a API 34.</td>
+</tr>
+<tr>
+<td><strong>RNF-02</strong></td>
+<td>Usabilidad</td>
+<td>Ofrecer una navegación clara de tres secciones (Inicio, Gastos, Usuario) y formularios con etiquetas explícitas y mensajes de error en español.</td>
+</tr>
+<tr>
+<td><strong>RNF-03</strong></td>
+<td>Rendimiento</td>
+<td>Cargar las miniaturas de forma asíncrona, limitar su tamaño a 250 px y aplicar muestreo a las imágenes para evitar consumo excesivo de memoria.</td>
+</tr>
+<tr>
+<td><strong>RNF-04</strong></td>
+<td>Rendimiento</td>
+<td>Consultar únicamente los datos del usuario activo y limitar el historial a 100 registros.</td>
+</tr>
+<tr>
+<td><strong>RNF-05</strong></td>
+<td>Disponibilidad</td>
+<td>Funcionar sin conexión a Internet para las operaciones de registro, consulta, edición y eliminación.</td>
+</tr>
+<tr>
+<td><strong>RNF-06</strong></td>
+<td>Seguridad</td>
+<td>Mantener las fotografías en el almacenamiento privado de la aplicación y exponerlas a la cámara mediante <code>FileProvider</code> con permiso temporal.</td>
+</tr>
+<tr>
+<td><strong>RNF-07</strong></td>
+<td>Privacidad</td>
+<td>Solicitar la ubicación solo al registrar un gasto y no enviarla a servidores externos.</td>
+</tr>
+<tr>
+<td><strong>RNF-08</strong></td>
+<td>Integridad</td>
+<td>Validar los montos, mantener la relación usuario-gasto y evitar usuarios sin nombre o gastos sin concepto.</td>
+</tr>
+<tr>
+<td><strong>RNF-09</strong></td>
+<td>Accesibilidad</td>
+<td>Usar descripciones de contenido en imágenes, textos legibles, botones de al menos 48 dp y controles con etiquetas visibles.</td>
+</tr>
+<tr>
+<td><strong>RNF-10</strong></td>
+<td>Mantenibilidad</td>
+<td>Organizar el código por responsabilidades (actividades, fragmentos, adaptador, acceso a datos, modelos y utilidades) y mantener una única instancia de la base de datos.</td>
+</tr>
+<tr>
+<td><strong>RNF-11</strong></td>
+<td>Portabilidad</td>
+<td>Mantener la interfaz en orientación vertical y usar dimensiones en dp/sp para adaptarse a distintas densidades de pantalla.</td>
+</tr>
+<tr>
+<td><strong>RNF-12</strong></td>
+<td>Localización</td>
+<td>Presentar la interfaz en español y formatear los montos como pesos mexicanos (<code>es_MX</code>).</td>
+</tr>
+<tr>
+<td><strong>RNF-13</strong></td>
+<td>Recuperación</td>
+<td>Conservar la información al rotar la pantalla y restaurar la fotografía pendiente mediante el estado guardado de la actividad o del fragmento.</td>
+</tr>
+<tr>
+<td><strong>RNF-14</strong></td>
+<td>Escalabilidad</td>
+<td>Permitir agregar nuevos usuarios y gastos sin cambiar el esquema de la base de datos para operaciones básicas.</td>
+</tr>
+</tbody></table>
+<h2 id="1-5-reglas-de-negocio">1.5. Reglas de negocio</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Regla</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>RN-01</strong></td>
+<td>Todo usuario nuevo recibe un saldo inicial de $5,000.00, salvo que se cree desde una migración con un saldo calculado.</td>
+</tr>
+<tr>
+<td><strong>RN-02</strong></td>
+<td>El saldo disponible se calcula en tiempo de consulta como <code>saldo base - suma de gastos</code>; no se almacena un saldo disponible separado.</td>
+</tr>
+<tr>
+<td><strong>RN-03</strong></td>
+<td>Un gasto debe tener un concepto no vacío y un monto estrictamente mayor que cero.</td>
+</tr>
+<tr>
+<td><strong>RN-04</strong></td>
+<td>Un gasto no puede superar el saldo disponible del usuario.</td>
+</tr>
+<tr>
+<td><strong>RN-05</strong></td>
+<td>Cada gasto pertenece a un único usuario.</td>
+</tr>
+<tr>
+<td><strong>RN-06</strong></td>
+<td>Al eliminar un usuario se eliminan sus gastos y sus fotografías; debe quedar al menos un usuario.</td>
+</tr>
+<tr>
+<td><strong>RN-07</strong></td>
+<td>El correo es opcional y no se valida como único; la identidad local se basa en el identificador del usuario.</td>
+</tr>
+<tr>
+<td><strong>RN-08</strong></td>
+<td>El usuario activo se conserva en <code>SharedPreferences</code> y se valida contra la base de datos antes de usarse.</td>
+</tr>
+<tr>
+<td><strong>RN-09</strong></td>
+<td>La fecha del gasto se guarda como texto con formato <code>dd/MM/yyyy HH:mm</code> y se muestra directamente en el historial.</td>
+</tr>
+<tr>
+<td><strong>RN-10</strong></td>
+<td>La ubicación es opcional; si no hay permiso, proveedor o dirección, el gasto se guarda sin ubicación o con coordenadas.</td>
+</tr>
+<tr>
+<td><strong>RN-11</strong></td>
+<td>La fotografía es opcional; si el usuario cancela el formulario después de capturarla, el archivo temporal se elimina.</td>
+</tr>
+<tr>
+<td><strong>RN-12</strong></td>
+<td>El historial se ordena por identificador descendente, es decir, por orden de inserción, no por la fecha textual.</td>
+</tr>
+</tbody></table>
+<h2 id="1-6-casos-de-uso">1.6. Casos de uso</h2>
+<h3>CU-01. Registrar un gasto con fotografía</h3>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Actor principal</strong></td>
+<td>Usuario</td>
+</tr>
+<tr>
+<td><strong>Precondiciones</strong></td>
+<td>Existe un usuario activo; la aplicación está en la pantalla de inicio.</td>
+</tr>
+<tr>
+<td><strong>Postcondición</strong></td>
+<td>El gasto queda guardado con su fotografía y el saldo disponible se actualiza.</td>
+</tr>
+<tr>
+<td><strong>Requerimientos</strong></td>
+<td>RF-04, RF-06, RF-07, RF-16, RF-18</td>
+</tr>
+</tbody></table>
+<p><strong>Flujo principal</strong></p>
+<ol>
+<li>El usuario toca <strong>Tomar foto</strong>.</li>
+<li>La aplicación verifica el permiso de cámara.</li>
+<li>Si el permiso está concedido, crea un archivo temporal y abre la cámara.</li>
+<li>El usuario captura la fotografía y confirma.</li>
+<li>La aplicación valida que el archivo exista y tenga contenido.</li>
+<li>La aplicación abre el formulario <strong>Nuevo gasto</strong> con la vista previa.</li>
+<li>El usuario captura el concepto y el monto.</li>
+<li>La aplicación solicita la ubicación si el permiso está disponible.</li>
+<li>El usuario toca <strong>Guardar</strong>.</li>
+<li>La aplicación valida concepto, monto y saldo disponible.</li>
+<li>La aplicación inserta el gasto, muestra “Gasto guardado” y regresa a la pantalla anterior.</li>
+<li>El panel y el historial se recargan.</li>
+</ol>
+<p><strong>Flujos alternativos</strong></p>
+<ul>
+<li><strong>A1. Permiso de cámara rechazado:</strong> se muestra el diálogo “Permiso de cámara requerido” con la opción de abrir los ajustes; no se abre la cámara.</li>
+<li><strong>A2. No hay aplicación de cámara:</strong> se muestra “No hay ninguna aplicación de cámara disponible” y se elimina el archivo temporal.</li>
+<li><strong>A3. La foto no se guarda:</strong> se muestra “No se guardó la foto” y se limpia el archivo pendiente.</li>
+<li><strong>A4. Ubicación no disponible:</strong> el campo muestra “Ubicación no disponible”; el gasto puede guardarse sin ubicación.</li>
+<li><strong>A5. Monto inválido o saldo insuficiente:</strong> se muestra el error correspondiente y el formulario permanece abierto.</li>
+<li><strong>A6. El usuario cancela el formulario:</strong> se elimina la fotografía temporal y no se crea el gasto.</li>
+</ul>
+<h3>CU-02. Registrar un gasto manual</h3>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Actor principal</strong></td>
+<td>Usuario</td>
+</tr>
+<tr>
+<td><strong>Precondiciones</strong></td>
+<td>Existe un usuario activo.</td>
+</tr>
+<tr>
+<td><strong>Postcondición</strong></td>
+<td>El gasto queda guardado sin fotografía y el saldo disponible se actualiza.</td>
+</tr>
+<tr>
+<td><strong>Requerimientos</strong></td>
+<td>RF-05, RF-06, RF-07, RF-18</td>
+</tr>
+</tbody></table>
+<p><strong>Flujo principal</strong></p>
+<ol>
+<li>El usuario toca <strong>Gasto manual</strong>.</li>
+<li>Se abre el formulario <strong>Nuevo gasto</strong> sin vista previa.</li>
+<li>El usuario captura concepto y monto.</li>
+<li>La aplicación intenta obtener la ubicación si hay permiso.</li>
+<li>El usuario toca <strong>Guardar</strong>.</li>
+<li>La aplicación valida los datos y el saldo.</li>
+<li>Se inserta el gasto y se muestra “Gasto guardado”.</li>
+<li>El panel y el historial se actualizan.</li>
+</ol>
+<p><strong>Flujos alternativos</strong></p>
+<ul>
+<li><strong>A1. Concepto vacío:</strong> se muestra “Escribe el concepto o nombre del comercio”.</li>
+<li><strong>A2. Monto inválido:</strong> se muestra “Ingresa un monto válido mayor a 0”.</li>
+<li><strong>A3. Saldo insuficiente:</strong> se muestra el saldo disponible y no se guarda.</li>
+<li><strong>A4. Error de base de datos:</strong> se muestra “No se pudo guardar el gasto” y el formulario permanece abierto.</li>
+</ul>
+<h3>CU-03. Agregar saldo</h3>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Actor principal</strong></td>
+<td>Usuario</td>
+</tr>
+<tr>
+<td><strong>Precondiciones</strong></td>
+<td>Existe un usuario activo.</td>
+</tr>
+<tr>
+<td><strong>Postcondición</strong></td>
+<td>El saldo base del usuario aumenta y el saldo disponible se actualiza.</td>
+</tr>
+<tr>
+<td><strong>Requerimientos</strong></td>
+<td>RF-03, RF-18</td>
+</tr>
+</tbody></table>
+<p><strong>Flujo principal</strong></p>
+<ol>
+<li>El usuario toca <strong>+ Agregar saldo</strong>.</li>
+<li>Se abre el diálogo <strong>Agregar saldo a favor</strong>.</li>
+<li>El usuario captura el monto.</li>
+<li>Toca <strong>Agregar</strong>.</li>
+<li>La aplicación valida que el monto sea mayor a cero.</li>
+<li>Se actualiza el saldo base del usuario activo.</li>
+<li>Se cierra el diálogo, se recarga el panel y se muestra “Saldo agregado”.</li>
+</ol>
+<p><strong>Flujos alternativos</strong></p>
+<ul>
+<li><strong>A1. Monto inválido:</strong> se muestra el error en el campo y el diálogo permanece abierto.</li>
+<li><strong>A2. Error de actualización:</strong> se muestra “No se pudo agregar el saldo”.</li>
+</ul>
+<h3>CU-04. Consultar y eliminar un gasto</h3>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Actor principal</strong></td>
+<td>Usuario</td>
+</tr>
+<tr>
+<td><strong>Precondiciones</strong></td>
+<td>Existe al menos un gasto del usuario activo.</td>
+</tr>
+<tr>
+<td><strong>Postcondición</strong></td>
+<td>El gasto y su fotografía se eliminan; el saldo disponible aumenta.</td>
+</tr>
+<tr>
+<td><strong>Requerimientos</strong></td>
+<td>RF-08, RF-09, RF-10</td>
+</tr>
+</tbody></table>
+<p><strong>Flujo principal</strong></p>
+<ol>
+<li>El usuario abre la pestaña <strong>Gastos</strong>.</li>
+<li>La aplicación muestra hasta 100 gastos del usuario activo.</li>
+<li>El usuario toca <strong>X</strong> en el gasto que desea eliminar.</li>
+<li>La aplicación muestra el diálogo de confirmación con el concepto.</li>
+<li>El usuario confirma <strong>Eliminar</strong>.</li>
+<li>La aplicación elimina el registro y borra la fotografía asociada.</li>
+<li>La lista se recarga y se muestra “Gasto eliminado”.</li>
+</ol>
+<p><strong>Flujos alternativos</strong></p>
+<ul>
+<li><strong>A1. El usuario cancela:</strong> no se elimina nada.</li>
+<li><strong>A2. Error al eliminar:</strong> se muestra “No se pudo eliminar el gasto”.</li>
+<li><strong>A3. El gasto tiene fotografía:</strong> al tocar la miniatura o la fila se abre el diálogo con la imagen ampliada.</li>
+<li><strong>A4. El gasto no tiene fotografía:</strong> al tocar la fila no se abre la vista ampliada.</li>
+</ul>
+<h3>CU-05. Gestionar usuarios</h3>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Actor principal</strong></td>
+<td>Usuario</td>
+</tr>
+<tr>
+<td><strong>Precondiciones</strong></td>
+<td>La base de datos contiene al menos un usuario.</td>
+</tr>
+<tr>
+<td><strong>Postcondición</strong></td>
+<td>El usuario activo puede cambiar; los perfiles se crean, editan o eliminan según la acción.</td>
+</tr>
+<tr>
+<td><strong>Requerimientos</strong></td>
+<td>RF-11, RF-12, RF-13, RF-14, RF-15</td>
+</tr>
+</tbody></table>
+<p><strong>Flujo principal: crear usuario</strong></p>
+<ol>
+<li>El usuario abre la pestaña <strong>Usuario</strong>.</li>
+<li>Toca <strong>Agregar usuario</strong>.</li>
+<li>Captura nombre y, opcionalmente, correo.</li>
+<li>Toca <strong>Guardar</strong>.</li>
+<li>La aplicación valida que el nombre no esté vacío.</li>
+<li>Se crea el usuario con saldo inicial de $5,000.00, se activa y se recarga la interfaz.</li>
+<li>Se muestra “Usuario agregado”.</li>
+</ol>
+<p><strong>Flujo principal: cambiar de usuario</strong></p>
+<ol>
+<li>El usuario despliega el selector de usuarios.</li>
+<li>Elige otro perfil.</li>
+<li>La aplicación guarda el identificador en <code>SharedPreferences</code>.</li>
+<li>Se recargan el panel, el historial y la pestaña de usuario.</li>
+<li>Se muestra “Ahora usas: [nombre]”.</li>
+</ol>
+<p><strong>Flujo principal: editar usuario</strong></p>
+<ol>
+<li>El usuario toca <strong>Editar mis datos</strong>.</li>
+<li>Modifica nombre y/o correo.</li>
+<li>Toca <strong>Guardar</strong>.</li>
+<li>La aplicación actualiza el registro y recarga la interfaz.</li>
+</ol>
+<p><strong>Flujo principal: eliminar usuario</strong></p>
+<ol>
+<li>El usuario toca <strong>Eliminar mi usuario</strong>.</li>
+<li>La aplicación verifica que no sea el último usuario.</li>
+<li>Se muestra la confirmación con el nombre.</li>
+<li>El usuario confirma.</li>
+<li>Se eliminan sus gastos, sus fotografías y el registro del usuario.</li>
+<li>Se selecciona el primer usuario restante o se crea “Usuario principal” si no queda ninguno.</li>
+<li>Se recarga la interfaz y se muestra “Usuario eliminado”.</li>
+</ol>
+<p><strong>Flujos alternativos</strong></p>
+<ul>
+<li><strong>A1. Nombre vacío:</strong> se muestra “Escribe un nombre”.</li>
+<li><strong>A2. Último usuario:</strong> se muestra “Debe existir al menos un usuario”.</li>
+<li><strong>A3. Error al guardar:</strong> se muestra “No se pudo guardar el usuario”.</li>
+<li><strong>A4. Error al eliminar:</strong> se muestra “No se pudo eliminar el usuario”.</li>
+</ul>
+<h3>CU-06. Ver la fotografía de un ticket</h3>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Actor principal</strong></td>
+<td>Usuario</td>
+</tr>
+<tr>
+<td><strong>Precondiciones</strong></td>
+<td>El gasto seleccionado tiene una URI de imagen válida.</td>
+</tr>
+<tr>
+<td><strong>Postcondición</strong></td>
+<td>La fotografía se muestra en un diálogo; no se modifica información.</td>
+</tr>
+<tr>
+<td><strong>Requerimientos</strong></td>
+<td>RF-09</td>
+</tr>
+</tbody></table>
+<p><strong>Flujo principal</strong></p>
+<ol>
+<li>El usuario toca la miniatura o la fila de un gasto con fotografía.</li>
+<li>La aplicación decodifica la imagen con un tamaño máximo de 1200 px.</li>
+<li>Se abre el diálogo <strong>Foto del ticket</strong> con la imagen y el botón <strong>Cerrar</strong>.</li>
+</ol>
+<p><strong>Flujos alternativos</strong></p>
+<ul>
+<li><strong>A1. El gasto no tiene foto:</strong> se muestra “Este gasto no tiene foto”.</li>
+<li><strong>A2. La imagen no se puede cargar:</strong> se muestra “Este gasto no tiene foto”.</li>
+</ul>
+<h2 id="1-7-diagrama-de-casos-de-uso">1.7. Diagrama de casos de uso</h2>
+<figure>
+  <img src="diagramas/casos-de-uso.svg" alt="Diagrama de casos de uso de PocketTicket">
+  <figcaption>Figura 1. Actores y casos de uso principales de PocketTicket.</figcaption>
+</figure>
+
+<h2 id="1-8-matriz-de-trazabilidad">1.8. Matriz de trazabilidad</h2>
+<table>
+<thead>
+<tr>
+<th>Requerimiento</th>
+<th>Pantalla / componente</th>
+<th>Clase principal</th>
+<th>Tabla o almacenamiento</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RF-01</td>
+<td>Splash</td>
+<td><code>SplashActivity</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>RF-02</td>
+<td>Inicio</td>
+<td><code>InicioFragment</code></td>
+<td><code>usuarios</code>, <code>gastos</code></td>
+</tr>
+<tr>
+<td>RF-03</td>
+<td>Inicio / diálogo de saldo</td>
+<td><code>InicioFragment</code></td>
+<td><code>usuarios.saldo</code></td>
+</tr>
+<tr>
+<td>RF-04</td>
+<td>Inicio / Nuevo gasto</td>
+<td><code>InicioFragment</code>, <code>FotoUtils</code>, <code>NuevoGastoActivity</code></td>
+<td>Archivo de imagen</td>
+</tr>
+<tr>
+<td>RF-05</td>
+<td>Inicio / Nuevo gasto</td>
+<td><code>InicioFragment</code>, <code>NuevoGastoActivity</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>RF-06</td>
+<td>Nuevo gasto</td>
+<td><code>NuevoGastoActivity</code>, <code>DatabaseHelper</code></td>
+<td><code>gastos</code></td>
+</tr>
+<tr>
+<td>RF-07</td>
+<td>Nuevo gasto</td>
+<td><code>NuevoGastoActivity</code></td>
+<td><code>gastos</code>, <code>usuarios</code></td>
+</tr>
+<tr>
+<td>RF-08</td>
+<td>Gastos</td>
+<td><code>HistorialFragment</code>, <code>GastoAdapter</code></td>
+<td><code>gastos</code></td>
+</tr>
+<tr>
+<td>RF-09</td>
+<td>Gastos / diálogo de foto</td>
+<td><code>HistorialFragment</code>, <code>ImagenUtils</code></td>
+<td>Archivo de imagen</td>
+</tr>
+<tr>
+<td>RF-10</td>
+<td>Gastos</td>
+<td><code>HistorialFragment</code></td>
+<td><code>gastos</code>, archivo de imagen</td>
+</tr>
+<tr>
+<td>RF-11</td>
+<td>Usuario / diálogo de usuario</td>
+<td><code>UsuariosFragment</code></td>
+<td><code>usuarios</code></td>
+</tr>
+<tr>
+<td>RF-12</td>
+<td>Usuario / diálogo de usuario</td>
+<td><code>UsuariosFragment</code></td>
+<td><code>usuarios</code></td>
+</tr>
+<tr>
+<td>RF-13</td>
+<td>Usuario</td>
+<td><code>UsuariosFragment</code>, <code>DatabaseHelper</code></td>
+<td><code>usuarios</code>, <code>gastos</code>, imágenes</td>
+</tr>
+<tr>
+<td>RF-14</td>
+<td>Usuario / barra inferior</td>
+<td><code>UsuariosFragment</code>, <code>Sesion</code></td>
+<td><code>SharedPreferences</code></td>
+</tr>
+<tr>
+<td>RF-15</td>
+<td>Todas</td>
+<td><code>Sesion</code>, <code>DatabaseHelper</code></td>
+<td><code>usuarios</code>, <code>gastos</code></td>
+</tr>
+<tr>
+<td>RF-16</td>
+<td>Nuevo gasto</td>
+<td><code>UbicacionHelper</code></td>
+<td><code>gastos.ubicacion</code></td>
+</tr>
+<tr>
+<td>RF-17</td>
+<td>Todas</td>
+<td><code>DatabaseHelper</code>, <code>SharedPreferences</code></td>
+<td><code>pocketticket.db</code>, <code>sesion</code></td>
+</tr>
+<tr>
+<td>RF-18</td>
+<td>Todas</td>
+<td><code>MainActivity</code>, <code>PantallaRecargable</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>RF-19</td>
+<td>Arranque</td>
+<td><code>DatabaseHelper</code></td>
+<td><code>usuarios</code></td>
+</tr>
+<tr>
+<td>RF-20</td>
+<td>Inicio / Nuevo gasto</td>
+<td><code>InicioFragment</code>, <code>UbicacionHelper</code></td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h2 id="1-9-fuera-de-alcance">1.9. Fuera de alcance</h2>
+<ul>
+<li>Inicio de sesión con correo, contraseña o cuentas en la nube.</li>
+<li>Sincronización entre dispositivos.</li>
+<li>Edición de un gasto ya registrado.</li>
+<li>Exportación a PDF, Excel o CSV.</li>
+<li>Gráficas y reportes históricos.</li>
+<li>Presupuestos por categoría.</li>
+<li>Lectura automática del texto del ticket mediante OCR.</li>
+<li>Integración con pasarelas de pago o estados de cuenta bancarios.</li>
+<li>Publicación en Google Play y firma de producción.</li>
+</ul>
+<h2 id="1-10-criterios-generales-de-aceptacion">1.10. Criterios generales de aceptación</h2>
+<p>La entrega se considera aceptada cuando:</p>
+<ol>
+<li>La aplicación compila y se instala en un dispositivo o emulador con Android 7.0 o superior.</li>
+<li>Es posible crear un usuario, registrar gastos con y sin fotografía, consultar el historial y eliminar un gasto.</li>
+<li>El saldo disponible se actualiza correctamente después de agregar saldo, registrar un gasto o eliminarlo.</li>
+<li>La información persiste después de cerrar y volver a abrir la aplicación.</li>
+<li>Los permisos de cámara y ubicación se solicitan en el momento adecuado y su rechazo no bloquea el resto de la aplicación.</li>
+<li>La interfaz mantiene la estructura de tres pestañas y los formularios descritos en este documento.</li>
+<li>La base de datos contiene las tablas <code>usuarios</code> y <code>gastos</code> con la relación definida en el modelo entidad-relación.</li>
+</ol>
+</section>
+<section class="chapter"><h1 id="2-prototipos-de-interfaz">2. Prototipos de Interfaz</h1>
+<h2 id="2-1-objetivo">2.1. Objetivo</h2>
+<p>Este apartado documenta la propuesta visual y de interacción de PocketTicket. Los prototipos se construyeron a partir de los layouts XML, los estilos y los textos reales de la aplicación, por lo que representan la estructura, la jerarquía y el flujo de las pantallas implementadas. Las imágenes son prototipos de alta fidelidad; no son capturas de un dispositivo físico.</p>
+<p>La versión navegable de los prototipos se encuentra en <code>prototipos.html</code> y las imágenes individuales en <code>assets/pantallas/</code>.</p>
+<h2 id="2-2-principios-de-diseno">2.2. Principios de diseño</h2>
+<ol>
+<li><strong>Claridad inmediata:</strong> el saldo disponible es el elemento visual dominante de la pantalla de inicio.</li>
+<li><strong>Acciones rápidas:</strong> las dos acciones principales —tomar foto y gasto manual— están visibles sin desplazamiento.</li>
+<li><strong>Consistencia:</strong> todas las acciones usan botones redondeados, la misma paleta y los mismos mensajes.</li>
+<li><strong>Separación por contexto:</strong> la barra inferior mantiene siempre visibles las tres áreas: Inicio, Gastos y Usuario.</li>
+<li><strong>Tolerancia a errores:</strong> los formularios validan antes de guardar y las acciones destructivas solicitan confirmación.</li>
+<li><strong>Privacidad:</strong> las fotografías y la ubicación solo se usan cuando el usuario las proporciona.</li>
+</ol>
+<h2 id="2-3-sistema-de-diseno">2.3. Sistema de diseño</h2>
+<h3>2.3.1. Paleta de colores</h3>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Valor</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>azul</code></td>
+<td><code>#2196F3</code></td>
+<td>Color primario, tarjeta de saldo, botones principales, pestaña activa.</td>
+</tr>
+<tr>
+<td><code>azul_oscuro</code></td>
+<td><code>#1976D2</code></td>
+<td>Barra de estado y variante oscura del primario.</td>
+</tr>
+<tr>
+<td><code>gris_fondo</code></td>
+<td><code>#F5F5F5</code></td>
+<td>Fondo general de las pantallas.</td>
+</tr>
+<tr>
+<td><code>gris_claro</code></td>
+<td><code>#E0E0E0</code></td>
+<td>Bordes, separadores, fondos de miniaturas y botones secundarios.</td>
+</tr>
+<tr>
+<td><code>gris_texto</code></td>
+<td><code>#757575</code></td>
+<td>Texto secundario, etiquetas y ubicación.</td>
+</tr>
+<tr>
+<td><code>negro</code></td>
+<td><code>#000000</code></td>
+<td>Texto principal y títulos.</td>
+</tr>
+<tr>
+<td><code>blanco</code></td>
+<td><code>#FFFFFF</code></td>
+<td>Superficies, texto sobre azul y barra inferior.</td>
+</tr>
+<tr>
+<td><code>rojo</code></td>
+<td><code>#D32F2F</code></td>
+<td>Montos de gasto y acciones destructivas.</td>
+</tr>
+<tr>
+<td><code>rojo_claro</code></td>
+<td><code>#FFCDD2</code></td>
+<td>Saldo negativo.</td>
+</tr>
+</tbody></table>
+<figure>
+  <div class="color-strip">
+    <span style="background:#2196F3">#2196F3</span>
+    <span style="background:#1976D2">#1976D2</span>
+    <span style="background:#F5F5F5;color:#333">#F5F5F5</span>
+    <span style="background:#E0E0E0;color:#333">#E0E0E0</span>
+    <span style="background:#757575">#757575</span>
+    <span style="background:#D32F2F">#D32F2F</span>
+  </div>
+  <figcaption>Figura 2. Paleta cromática utilizada en la aplicación.</figcaption>
+</figure>
+
+<h3>2.3.2. Tipografía y jerarquía</h3>
+<p>La aplicación utiliza la tipografía del sistema Android (Roboto en la mayoría de dispositivos) y las siguientes escalas:</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Tamaño</th>
+<th>Estilo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Saldo disponible</td>
+<td>32 sp</td>
+<td>Negrita, blanco sobre azul.</td>
+</tr>
+<tr>
+<td>Nombre de la aplicación en splash</td>
+<td>26 sp</td>
+<td>Negrita, blanco.</td>
+</tr>
+<tr>
+<td>Título de formulario</td>
+<td>20 sp</td>
+<td>Negrita, negro.</td>
+</tr>
+<tr>
+<td>Monto del gasto</td>
+<td>18 sp</td>
+<td>Negrita, rojo.</td>
+</tr>
+<tr>
+<td>Concepto del gasto</td>
+<td>15 sp</td>
+<td>Negrita, negro.</td>
+</tr>
+<tr>
+<td>Texto vacío / resumen</td>
+<td>14 sp</td>
+<td>Regular, gris.</td>
+</tr>
+<tr>
+<td>Etiquetas y campos secundarios</td>
+<td>12 sp</td>
+<td>Regular, negro o gris.</td>
+</tr>
+<tr>
+<td>Ubicación en lista</td>
+<td>11 sp</td>
+<td>Regular, gris.</td>
+</tr>
+</tbody></table>
+<h3>2.3.3. Espaciado y geometría</h3>
+<ul>
+<li>Márgenes laterales: 12 dp en inicio e historial; 16 dp en formularios.</li>
+<li>Separación entre bloques: 8, 12, 16 o 20 dp.</li>
+<li>Radio de botones: 24 dp; botones circulares para eliminar.</li>
+<li>Altura mínima de botones: 48 dp.</li>
+<li>Tarjeta de saldo: esquinas rectangulares dentro de un contenedor con padding de 16 dp.</li>
+<li>Miniaturas del historial: 56 × 56 dp.</li>
+<li>Vista previa del ticket: 180 dp de alto.</li>
+<li>Fotografía ampliada: 360 dp de alto.</li>
+</ul>
+<h3>2.3.4. Componentes recurrentes</h3>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Descripción</th>
+<th>Implementación</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tarjeta de saldo</td>
+<td>Bloque azul con usuario, título, saldo y resumen.</td>
+<td><code>fragment_inicio.xml</code></td>
+</tr>
+<tr>
+<td>Botón primario</td>
+<td>Fondo azul, texto blanco, esquinas redondeadas.</td>
+<td><code>BotonRedondeado.Azul</code></td>
+</tr>
+<tr>
+<td>Botón secundario</td>
+<td>Fondo gris claro, texto negro.</td>
+<td><code>BotonRedondeado.Gris</code></td>
+</tr>
+<tr>
+<td>Botón destructivo</td>
+<td>Fondo gris claro, texto rojo.</td>
+<td><code>BotonRedondeado.GrisRojo</code></td>
+</tr>
+<tr>
+<td>Botón circular</td>
+<td>Botón pequeño para eliminar un gasto.</td>
+<td><code>BotonRedondeado.Circulo</code></td>
+</tr>
+<tr>
+<td>Barra inferior</td>
+<td>Tres pestañas: Inicio, Gastos, Usuario.</td>
+<td><code>BottomNavigationView</code></td>
+</tr>
+<tr>
+<td>Fila de gasto</td>
+<td>Miniatura, concepto, fecha, monto, eliminar y ubicación.</td>
+<td><code>item_gasto.xml</code></td>
+</tr>
+<tr>
+<td>Diálogo</td>
+<td>Contenedor de acciones puntuales.</td>
+<td><code>AlertDialog</code> + layouts <code>dialog_*</code></td>
+</tr>
+<tr>
+<td>Estado vacío</td>
+<td>Mensaje centrado cuando no hay gastos.</td>
+<td><code>tvSinGastos</code></td>
+</tr>
+</tbody></table>
+<h2 id="2-4-mapa-de-navegacion">2.4. Mapa de navegación</h2>
+<figure>
+  <img src="diagramas/navegacion.svg" alt="Mapa de navegación de PocketTicket">
+  <figcaption>Figura 3. Navegación entre las pantallas y diálogos de la aplicación.</figcaption>
+</figure>
+
+<p>La actividad <code>MainActivity</code> contiene un <code>FrameLayout</code> y una barra inferior. Los tres fragmentos se agregan una sola vez y se muestran u ocultan según la pestaña seleccionada. <code>NuevoGastoActivity</code> es una actividad independiente que se abre desde el botón de cámara o desde el botón de gasto manual y regresa a la pantalla anterior al guardar o cancelar.</p>
+<h2 id="2-5-inventario-de-pantallas">2.5. Inventario de pantallas</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Pantalla</th>
+<th>Tipo</th>
+<th>Propósito</th>
+<th>Layout</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>P-01</td>
+<td>Splash</td>
+<td>Activity</td>
+<td>Presentación de la marca durante el arranque.</td>
+<td><code>activity_splash.xml</code></td>
+</tr>
+<tr>
+<td>P-02</td>
+<td>Inicio</td>
+<td>Fragment</td>
+<td>Resumen del saldo y acciones rápidas.</td>
+<td><code>fragment_inicio.xml</code></td>
+</tr>
+<tr>
+<td>P-03</td>
+<td>Gastos con datos</td>
+<td>Fragment</td>
+<td>Historial de gastos del usuario activo.</td>
+<td><code>fragment_historial.xml</code>, <code>item_gasto.xml</code></td>
+</tr>
+<tr>
+<td>P-04</td>
+<td>Gastos vacío</td>
+<td>Fragment</td>
+<td>Estado sin gastos registrados.</td>
+<td><code>fragment_historial.xml</code></td>
+</tr>
+<tr>
+<td>P-05</td>
+<td>Usuarios</td>
+<td>Fragment</td>
+<td>Selección y administración de perfiles.</td>
+<td><code>fragment_usuarios.xml</code></td>
+</tr>
+<tr>
+<td>P-06</td>
+<td>Nuevo gasto</td>
+<td>Activity</td>
+<td>Captura de concepto, monto y ubicación.</td>
+<td><code>activity_nuevo_gasto.xml</code></td>
+</tr>
+<tr>
+<td>P-07</td>
+<td>Agregar saldo</td>
+<td>Diálogo</td>
+<td>Incremento del saldo base.</td>
+<td><code>dialog_agregar_saldo.xml</code></td>
+</tr>
+<tr>
+<td>P-08</td>
+<td>Nuevo / editar usuario</td>
+<td>Diálogo</td>
+<td>Alta y edición de perfiles.</td>
+<td><code>dialog_usuario.xml</code></td>
+</tr>
+<tr>
+<td>P-09</td>
+<td>Foto del ticket</td>
+<td>Diálogo</td>
+<td>Visualización ampliada de la fotografía.</td>
+<td><code>dialog_ver_foto.xml</code></td>
+</tr>
+<tr>
+<td>P-10</td>
+<td>Eliminar gasto</td>
+<td>Diálogo</td>
+<td>Confirmación de una acción destructiva.</td>
+<td><code>AlertDialog</code> del sistema</td>
+</tr>
+</tbody></table>
+<h2 id="2-6-prototipos-por-pantalla">2.6. Prototipos por pantalla</h2>
+<h3>P-01. Splash</h3>
+<figure class="prototype-figure">
+  <img src="assets/pantallas/p01-splash.png" alt="Prototipo de la pantalla de carga">
+  <figcaption>Figura 4. Pantalla de carga con el icono, el nombre y el indicador de progreso.</figcaption>
+</figure>
+
+<p><strong>Descripción.</strong> Pantalla de presentación a pantalla completa con fondo azul. Muestra el icono de la aplicación, el nombre PocketTicket y un <code>ProgressBar</code> indeterminado. Permanece visible 3500 ms y luego abre la pantalla principal.</p>
+<p><strong>Elementos</strong></p>
+<ul>
+<li>Icono de la aplicación, 112 × 112 dp.</li>
+<li>Nombre “PocketTicket”, 26 sp, blanco, negrita.</li>
+<li>Indicador de progreso circular blanco.</li>
+<li>Fondo azul <code>#2196F3</code>.</li>
+</ul>
+<p><strong>Interacción.</strong> No tiene acciones del usuario. Si la actividad se destruye antes de tiempo, se elimina la tarea programada para evitar abrir una pantalla inexistente.</p>
+<h3>P-02. Inicio</h3>
+<figure class="prototype-figure">
+  <img src="assets/pantallas/p02-inicio.png" alt="Prototipo de la pantalla de inicio">
+  <figcaption>Figura 5. Panel principal con saldo disponible y acciones rápidas.</figcaption>
+</figure>
+
+<p><strong>Descripción.</strong> Es la pantalla principal después del splash. La tarjeta azul concentra la información financiera del usuario activo. Debajo se encuentran las acciones para capturar un ticket, registrar un gasto manual y agregar saldo. La barra inferior permite cambiar de sección.</p>
+<p><strong>Elementos</strong></p>
+<ul>
+<li>Nombre del usuario activo, por ejemplo “Usuario: Ana”.</li>
+<li>Etiqueta “Dinero disponible”.</li>
+<li>Saldo disponible en grande; se muestra en rojo claro si es negativo.</li>
+<li>Resumen “N gastos | Gastado: $X”.</li>
+<li>Botón <strong>Tomar foto</strong>.</li>
+<li>Botón <strong>Gasto manual</strong>.</li>
+<li>Botón <strong>+ Agregar saldo</strong>.</li>
+<li>Barra inferior con Inicio activo.</li>
+</ul>
+<p><strong>Interacción</strong></p>
+<ul>
+<li><strong>Tomar foto:</strong> solicita permiso de cámara y abre la cámara.</li>
+<li><strong>Gasto manual:</strong> abre el formulario sin fotografía.</li>
+<li><strong>+ Agregar saldo:</strong> abre el diálogo para incrementar el saldo base.</li>
+<li>La pantalla se recarga al volver de <code>NuevoGastoActivity</code>, al cambiar de usuario y al seleccionar la pestaña.</li>
+</ul>
+<h3>P-03. Gastos con datos</h3>
+<figure class="prototype-figure">
+  <img src="assets/pantallas/p03-historial.png" alt="Prototipo del historial de gastos">
+  <figcaption>Figura 6. Historial con miniatura, concepto, fecha, monto, ubicación y acción de eliminar.</figcaption>
+</figure>
+
+<p><strong>Descripción.</strong> Lista vertical de hasta 100 gastos del usuario activo, ordenados del más reciente al más antiguo. Cada fila muestra la fotografía o un icono de recibo, el concepto, la fecha, el monto en rojo, un botón circular para eliminar y la ubicación.</p>
+<p><strong>Elementos</strong></p>
+<ul>
+<li><code>RecyclerView</code> con filas blancas.</li>
+<li>Miniatura de 56 × 56 dp con imagen o icono <code>ic_receipt</code>.</li>
+<li>Concepto en negrita.</li>
+<li>Fecha (<code>dd/MM/yyyy HH:mm</code>) o “Sin fecha”.</li>
+<li>Monto con signo negativo y formato de pesos mexicanos.</li>
+<li>Botón <strong>X</strong> para eliminar.</li>
+<li>Icono de ubicación y texto de dirección o “Ubicación no disponible”.</li>
+<li>Separador gris claro entre filas.</li>
+<li>Barra inferior con Gastos activo.</li>
+</ul>
+<p><strong>Interacción</strong></p>
+<ul>
+<li>Tocar la fila o la miniatura abre la fotografía, si existe.</li>
+<li>Tocar <strong>X</strong> abre la confirmación de eliminación.</li>
+<li>La lista se recarga al volver a la pestaña, al cambiar de usuario o después de eliminar.</li>
+</ul>
+<h3>P-04. Gastos vacío</h3>
+<figure class="prototype-figure">
+  <img src="assets/pantallas/p04-historial-vacio.png" alt="Prototipo del estado vacío del historial">
+  <figcaption>Figura 7. Estado vacío del historial.</figcaption>
+</figure>
+
+<p><strong>Descripción.</strong> Cuando el usuario no tiene gastos, se oculta la lista y se muestra un mensaje centrado: “Aún no hay gastos registrados.” La barra inferior permanece visible.</p>
+<h3>P-05. Usuarios</h3>
+<figure class="prototype-figure">
+  <img src="assets/pantallas/p05-usuarios.png" alt="Prototipo de la pantalla de usuarios">
+  <figcaption>Figura 8. Selección y administración del perfil activo.</figcaption>
+</figure>
+
+<p><strong>Descripción.</strong> Permite seleccionar el usuario activo y administrar sus datos. El selector muestra los nombres de todos los perfiles. Los botones permiten agregar un perfil, editar el perfil activo o eliminarlo.</p>
+<p><strong>Elementos</strong></p>
+<ul>
+<li>Etiqueta “Selecciona el usuario activo”.</li>
+<li>Selector desplegable con los usuarios.</li>
+<li>Botón <strong>Agregar usuario</strong>.</li>
+<li>Botón <strong>Editar mis datos</strong>.</li>
+<li>Botón <strong>Eliminar mi usuario</strong> (texto rojo).</li>
+<li>Barra inferior con Usuario activo.</li>
+</ul>
+<p><strong>Interacción</strong></p>
+<ul>
+<li>Cambiar el selector actualiza el usuario activo y recarga todas las pantallas.</li>
+<li><strong>Agregar usuario</strong> abre el diálogo de alta.</li>
+<li><strong>Editar mis datos</strong> abre el diálogo con los datos del usuario activo.</li>
+<li><strong>Eliminar mi usuario</strong> verifica que no sea el último perfil y solicita confirmación.</li>
+</ul>
+<h3>P-06. Nuevo gasto</h3>
+<figure class="prototype-figure">
+  <img src="assets/pantallas/p06-nuevo-gasto.png" alt="Prototipo del formulario de nuevo gasto">
+  <figcaption>Figura 9. Formulario de nuevo gasto con vista previa del ticket.</figcaption>
+</figure>
+
+<p><strong>Descripción.</strong> Formulario para registrar un gasto. Si el usuario llegó desde la cámara, se muestra la fotografía del ticket en la parte superior. El formulario solicita concepto y monto, intenta obtener la ubicación y permite cancelar o guardar.</p>
+<p><strong>Elementos</strong></p>
+<ul>
+<li>Título “Nuevo gasto”.</li>
+<li>Vista previa de la fotografía (opcional, 180 dp de alto).</li>
+<li>Etiqueta y campo <strong>Concepto / Comercio</strong>.</li>
+<li>Etiqueta y campo <strong>Monto</strong>.</li>
+<li>Icono de ubicación y texto de estado.</li>
+<li>Botón <strong>Cancelar</strong>.</li>
+<li>Botón <strong>Guardar</strong>.</li>
+</ul>
+<p><strong>Interacción</strong></p>
+<ul>
+<li><strong>Guardar</strong> valida concepto, monto y saldo disponible.</li>
+<li><strong>Cancelar</strong> cierra el formulario; si había una fotografía temporal, la elimina.</li>
+<li>El botón Atrás del sistema ejecuta la misma acción que Cancelar.</li>
+<li>La ubicación se actualiza de forma asíncrona y no bloquea el formulario.</li>
+</ul>
+<h3>P-07. Agregar saldo</h3>
+<figure class="prototype-figure">
+  <img src="assets/pantallas/p07-dialogo-saldo.png" alt="Prototipo del diálogo para agregar saldo">
+  <figcaption>Figura 10. Diálogo para agregar saldo a favor.</figcaption>
+</figure>
+
+<p><strong>Descripción.</strong> Diálogo modal con el título “Agregar saldo a favor”, una etiqueta “Monto a agregar”, un campo numérico y los botones Cancelar y Agregar.</p>
+<p><strong>Interacción</strong></p>
+<ul>
+<li>El campo recibe el foco al abrirse.</li>
+<li><strong>Agregar</strong> valida que el monto sea mayor a cero y actualiza el saldo base.</li>
+<li><strong>Cancelar</strong> cierra el diálogo sin cambios.</li>
+</ul>
+<h3>P-08. Nuevo / editar usuario</h3>
+<figure class="prototype-figure">
+  <img src="assets/pantallas/p08-dialogo-usuario.png" alt="Prototipo del diálogo de usuario">
+  <figcaption>Figura 11. Diálogo para crear o editar un perfil.</figcaption>
+</figure>
+
+<p><strong>Descripción.</strong> Diálogo con los campos Nombre y Correo. El título cambia entre “Agregar usuario” y “Editar mis datos”. El nombre es obligatorio; el correo es opcional.</p>
+<p><strong>Interacción</strong></p>
+<ul>
+<li><strong>Guardar</strong> valida el nombre y crea o actualiza el registro.</li>
+<li>Al crear un usuario, este se convierte en el usuario activo.</li>
+<li>Al editar, se conserva el identificador y el saldo.</li>
+<li><strong>Cancelar</strong> cierra el diálogo sin cambios.</li>
+</ul>
+<h3>P-09. Foto del ticket</h3>
+<figure class="prototype-figure">
+  <img src="assets/pantallas/p09-dialogo-foto.png" alt="Prototipo del visor de fotografía del ticket">
+  <figcaption>Figura 12. Visor ampliado de la fotografía del ticket.</figcaption>
+</figure>
+
+<p><strong>Descripción.</strong> Diálogo con la fotografía del ticket a 360 dp de alto y un botón <strong>Cerrar</strong> de ancho completo.</p>
+<p><strong>Interacción</strong></p>
+<ul>
+<li>La imagen se decodifica con un lado máximo de 1200 px para evitar consumo excesivo de memoria.</li>
+<li><strong>Cerrar</strong> descarta el diálogo.</li>
+</ul>
+<h3>P-10. Confirmar eliminación de gasto</h3>
+<figure class="prototype-figure">
+  <img src="assets/pantallas/p10-dialogo-eliminar.png" alt="Prototipo del diálogo de confirmación de eliminación">
+  <figcaption>Figura 13. Confirmación antes de eliminar un gasto.</figcaption>
+</figure>
+
+<p><strong>Descripción.</strong> Diálogo de confirmación con el título “Eliminar gasto”, el mensaje “¿Seguro que quieres eliminar el gasto [concepto]?” y las acciones Eliminar y Cancelar.</p>
+<p><strong>Interacción</strong></p>
+<ul>
+<li><strong>Eliminar</strong> borra el registro y su fotografía.</li>
+<li><strong>Cancelar</strong> conserva el gasto.</li>
+</ul>
+<h2 id="2-7-flujo-de-registro-de-un-gasto">2.7. Flujo de registro de un gasto</h2>
+<figure>
+  <img src="diagramas/flujo-registro-gasto.svg" alt="Flujo de registro de un gasto">
+  <figcaption>Figura 14. Flujo principal para registrar un gasto con fotografía.</figcaption>
+</figure>
+
+<h2 id="2-8-estados-mensajes-y-retroalimentacion">2.8. Estados, mensajes y retroalimentación</h2>
+<table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Retroalimentación</th>
+<th>Tipo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Gasto guardado</td>
+<td>“Gasto guardado”</td>
+<td><code>Toast</code></td>
+</tr>
+<tr>
+<td>Gasto eliminado</td>
+<td>“Gasto eliminado”</td>
+<td><code>Toast</code></td>
+</tr>
+<tr>
+<td>Saldo agregado</td>
+<td>“Saldo agregado”</td>
+<td><code>Toast</code></td>
+</tr>
+<tr>
+<td>Usuario agregado</td>
+<td>“Usuario agregado”</td>
+<td><code>Toast</code></td>
+</tr>
+<tr>
+<td>Usuario actualizado</td>
+<td>“Datos actualizados”</td>
+<td><code>Toast</code></td>
+</tr>
+<tr>
+<td>Usuario eliminado</td>
+<td>“Usuario eliminado”</td>
+<td><code>Toast</code></td>
+</tr>
+<tr>
+<td>Cambio de usuario</td>
+<td>“Ahora usas: [nombre]”</td>
+<td><code>Toast</code></td>
+</tr>
+<tr>
+<td>Concepto vacío</td>
+<td>“Escribe el concepto o nombre del comercio”</td>
+<td>Error en campo</td>
+</tr>
+<tr>
+<td>Monto inválido</td>
+<td>“Ingresa un monto válido mayor a 0”</td>
+<td>Error en campo</td>
+</tr>
+<tr>
+<td>Saldo insuficiente</td>
+<td>“El gasto supera tu saldo disponible ($X)”</td>
+<td><code>Toast</code></td>
+</tr>
+<tr>
+<td>Sin gastos</td>
+<td>“Aún no hay gastos registrados.”</td>
+<td>Estado vacío</td>
+</tr>
+<tr>
+<td>Sin fotografía</td>
+<td>“Este gasto no tiene foto”</td>
+<td><code>Toast</code></td>
+</tr>
+<tr>
+<td>Foto no guardada</td>
+<td>“No se guardó la foto”</td>
+<td><code>Toast</code></td>
+</tr>
+<tr>
+<td>Sin cámara</td>
+<td>“No hay ninguna aplicación de cámara disponible”</td>
+<td><code>Toast</code></td>
+</tr>
+<tr>
+<td>Permiso de cámara rechazado</td>
+<td>Diálogo con “Abrir ajustes” y “Cerrar”</td>
+<td>Diálogo</td>
+</tr>
+<tr>
+<td>Ubicación no disponible</td>
+<td>“Ubicación no disponible”</td>
+<td>Texto en formulario</td>
+</tr>
+<tr>
+<td>Último usuario</td>
+<td>“Debe existir al menos un usuario”</td>
+<td><code>Toast</code></td>
+</tr>
+</tbody></table>
+<h2 id="2-9-accesibilidad-y-adaptacion">2.9. Accesibilidad y adaptación</h2>
+<ul>
+<li>Las imágenes decorativas o informativas tienen <code>contentDescription</code>.</li>
+<li>Los botones principales cumplen una altura mínima de 48 dp.</li>
+<li>Los textos usan tamaños legibles y contraste alto (blanco sobre azul, negro sobre blanco).</li>
+<li>La interfaz está bloqueada en orientación vertical, de acuerdo con el manifiesto.</li>
+<li>Los formularios usan <code>inputType</code> adecuado (<code>textCapSentences</code>, <code>numberDecimal</code>, <code>textEmailAddress</code>).</li>
+<li>Los mensajes de error se muestran junto al campo correspondiente y se solicita el foco.</li>
+<li>La aplicación no depende del color únicamente: los montos negativos también llevan el signo menos y la acción destructiva usa el texto “Eliminar”.</li>
+</ul>
+<h2 id="2-10-notas-de-implementacion">2.10. Notas de implementación</h2>
+<ul>
+<li>Los prototipos respetan los textos reales de <code>strings.xml</code>, incluidos los mensajes en español.</li>
+<li>La barra inferior usa <code>labelVisibilityMode=&quot;labeled&quot;</code> y el selector de color <code>selector_nav.xml</code>.</li>
+<li>Las pantallas se construyeron con <code>LinearLayout</code>, <code>ScrollView</code>, <code>FrameLayout</code>, <code>RecyclerView</code> y <code>BottomNavigationView</code>.</li>
+<li>Los diálogos se implementaron con <code>AlertDialog</code> y layouts propios para mantener el estilo de la aplicación.</li>
+<li>La fotografía del ticket se muestra con <code>ImageView</code> y <code>scaleType=&quot;fitCenter&quot;</code>.</li>
+<li>Los prototipos no simulan el teclado del sistema; en el dispositivo real, los campos numéricos abren el teclado correspondiente.</li>
+</ul>
+</section>
+<section class="chapter"><h1 id="3-codigo-fuente">3. Código Fuente</h1>
+<h2 id="3-1-informacion-del-proyecto">3.1. Información del proyecto</h2>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Nombre del proyecto</td>
+<td>PocketTicket</td>
+</tr>
+<tr>
+<td>Paquete</td>
+<td><code>com.app.pocketticket</code></td>
+</tr>
+<tr>
+<td>Lenguaje</td>
+<td>Java</td>
+</tr>
+<tr>
+<td>Plataforma</td>
+<td>Android nativo</td>
+</tr>
+<tr>
+<td>Versión de la aplicación</td>
+<td>1.0 (<code>versionCode</code> 1)</td>
+</tr>
+<tr>
+<td>Repositorio</td>
+<td><code>https://github.com/Ru63n0506/PocketTicket</code></td>
+</tr>
+<tr>
+<td>Rama documentada</td>
+<td><code>master</code></td>
+</tr>
+<tr>
+<td>Commit base</td>
+<td><code>0b91a24</code></td>
+</tr>
+<tr>
+<td>Gestor de compilación</td>
+<td>Gradle 8.7</td>
+</tr>
+<tr>
+<td>Plugin de Android</td>
+<td>AGP 8.5.2</td>
+</tr>
+<tr>
+<td>SDK de compilación</td>
+<td>34</td>
+</tr>
+<tr>
+<td>SDK mínimo</td>
+<td>24 (Android 7.0)</td>
+</tr>
+<tr>
+<td>Base de datos</td>
+<td>SQLite, <code>pocketticket.db</code>, versión 4</td>
+</tr>
+</tbody></table>
+<h2 id="3-2-estructura-del-repositorio">3.2. Estructura del repositorio</h2>
+<pre><code class="language-text">PocketTicket/
+├── app/
+│   ├── build.gradle
+│   └── src/main/
+│       ├── AndroidManifest.xml
+│       ├── java/com/app/pocketticket/
+│       │   ├── DatabaseHelper.java
+│       │   ├── FotoUtils.java
+│       │   ├── Gasto.java
+│       │   ├── GastoAdapter.java
+│       │   ├── HistorialFragment.java
+│       │   ├── ImagenUtils.java
+│       │   ├── InicioFragment.java
+│       │   ├── MainActivity.java
+│       │   ├── Montos.java
+│       │   ├── NuevoGastoActivity.java
+│       │   ├── PantallaRecargable.java
+│       │   ├── Sesion.java
+│       │   ├── SplashActivity.java
+│       │   ├── UbicacionHelper.java
+│       │   ├── Usuario.java
+│       │   └── UsuariosFragment.java
+│       └── res/
+│           ├── color/
+│           ├── drawable/
+│           ├── layout/
+│           ├── menu/
+│           ├── mipmap-*/
+│           ├── values/
+│           └── xml/
+├── build.gradle
+├── settings.gradle
+├── gradle.properties
+├── gradle/wrapper/
+└── docs/
+</code></pre>
+<h2 id="3-3-arquitectura-general">3.3. Arquitectura general</h2>
+<p>La aplicación utiliza una arquitectura sencilla de tres capas, adecuada para un proyecto Android de tamaño pequeño y sin servicios remotos:</p>
+<ol>
+<li><strong>Capa de presentación:</strong> actividades, fragmentos, adaptador y layouts XML.</li>
+<li><strong>Capa de dominio/modelo:</strong> clases <code>Usuario</code> y <code>Gasto</code>.</li>
+<li><strong>Capa de datos y utilidades:</strong> <code>DatabaseHelper</code>, <code>Sesion</code>, <code>FotoUtils</code>, <code>ImagenUtils</code>, <code>UbicacionHelper</code> y <code>Montos</code>.</li>
+</ol>
+<p><code>MainActivity</code> actúa como contenedor de los tres fragmentos principales. La comunicación entre pantallas se realiza mediante llamadas directas a la actividad contenedora (<code>MainActivity.recargarPantallas()</code>), la interfaz <code>PantallaRecargable</code> y el estado compartido del usuario activo en <code>SharedPreferences</code>.</p>
+<figure>
+  <img src="diagramas/arquitectura.svg" alt="Arquitectura por capas de PocketTicket">
+  <figcaption>Figura 15. Arquitectura general y dependencias principales.</figcaption>
+</figure>
+
+<h3>3.3.1. Decisiones de diseño</h3>
+<table>
+<thead>
+<tr>
+<th>Decisión</th>
+<th>Motivo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Una sola actividad principal con tres fragmentos</td>
+<td>Evita duplicar la barra inferior y conserva el estado de cada pestaña.</td>
+</tr>
+<tr>
+<td><code>NuevoGastoActivity</code> independiente</td>
+<td>El formulario requiere una pantalla completa y un flujo de cámara propio.</td>
+</tr>
+<tr>
+<td><code>SQLiteOpenHelper</code> con instancia única</td>
+<td>Centraliza el acceso a datos y evita abrir varias conexiones.</td>
+</tr>
+<tr>
+<td><code>SharedPreferences</code> para el usuario activo</td>
+<td>Es un dato pequeño, local y de lectura frecuente.</td>
+</tr>
+<tr>
+<td><code>FileProvider</code> para la cámara</td>
+<td>Android exige una URI segura para compartir el archivo temporal con la aplicación de cámara.</td>
+</tr>
+<tr>
+<td>Interfaz <code>PantallaRecargable</code></td>
+<td>Permite actualizar las tres pestañas después de un cambio de usuario o de datos.</td>
+</tr>
+<tr>
+<td><code>GastoAdapter</code> con <code>RecyclerView</code></td>
+<td>El historial puede crecer y necesita reciclaje de vistas.</td>
+</tr>
+<tr>
+<td>Cálculo del saldo en consulta</td>
+<td>Evita mantener un saldo duplicado que pueda desincronizarse.</td>
+</tr>
+</tbody></table>
+<h2 id="3-4-tecnologias-y-dependencias">3.4. Tecnologías y dependencias</h2>
+<table>
+<thead>
+<tr>
+<th>Dependencia</th>
+<th>Versión</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AndroidX AppCompat</td>
+<td>1.6.1</td>
+<td>Compatibilidad de actividades y temas.</td>
+</tr>
+<tr>
+<td>AndroidX RecyclerView</td>
+<td>1.3.2</td>
+<td>Lista del historial.</td>
+</tr>
+<tr>
+<td>AndroidX Core</td>
+<td>1.12.0</td>
+<td>Utilidades de compatibilidad y <code>FileProvider</code>.</td>
+</tr>
+<tr>
+<td>Lifecycle ViewModel SavedState</td>
+<td>2.7.0</td>
+<td>Soporte de estado y ciclo de vida.</td>
+</tr>
+<tr>
+<td>Material Components</td>
+<td>1.11.0</td>
+<td><code>BottomNavigationView</code> y componentes visuales.</td>
+</tr>
+<tr>
+<td>SQLite</td>
+<td>Incluido en Android</td>
+<td>Persistencia local.</td>
+</tr>
+<tr>
+<td>Java</td>
+<td>8 (source/target)</td>
+<td>Lenguaje del proyecto.</td>
+</tr>
+</tbody></table>
+<h2 id="3-5-configuracion-de-compilacion">3.5. Configuración de compilación</h2>
+<h3>3.5.1. <code>build.gradle</code> raíz</h3>
+<pre><code class="language-groovy">plugins {
+    id &#39;com.android.application&#39; version &#39;8.5.2&#39; apply false
+}
+</code></pre>
+<h3>3.5.2. <code>app/build.gradle</code></h3>
+<pre><code class="language-groovy">android {
+    namespace &#39;com.app.pocketticket&#39;
+    compileSdk 34
+
+    defaultConfig {
+        applicationId &quot;com.app.pocketticket&quot;
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName &quot;1.0&quot;
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+</code></pre>
+<h3>3.5.3. Manifiesto</h3>
+<p>El manifiesto declara:</p>
+<ul>
+<li>Permisos <code>CAMERA</code>, <code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code> y <code>WRITE_EXTERNAL_STORAGE</code> (este último limitado a API 28).</li>
+<li><code>SplashActivity</code> como actividad de lanzamiento, exportada y en orientación vertical.</li>
+<li><code>MainActivity</code> y <code>NuevoGastoActivity</code> no exportadas y en orientación vertical.</li>
+<li>Un <code>FileProvider</code> con autoridad <code>${applicationId}.fileprovider</code> y las rutas de <code>file_paths.xml</code>.</li>
+<li>Tema <code>Theme.PocketTicket</code> y tema específico <code>Theme.PocketTicket.Splash</code>.</li>
+</ul>
+<h2 id="3-6-descripcion-de-clases">3.6. Descripción de clases</h2>
+<h3>3.6.1. <code>SplashActivity</code></h3>
+<p><strong>Responsabilidad:</strong> mostrar la pantalla de presentación y abrir <code>MainActivity</code> después de 3500 ms.</p>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>onCreate(Bundle)</code></td>
+<td>Infla <code>activity_splash.xml</code> y programa la apertura de la pantalla principal con <code>Handler.postDelayed</code>.</td>
+</tr>
+<tr>
+<td><code>onDestroy()</code></td>
+<td>Elimina la tarea pendiente para evitar abrir una actividad destruida.</td>
+</tr>
+</tbody></table>
+<h3>3.6.2. <code>MainActivity</code></h3>
+<p><strong>Responsabilidad:</strong> contener la barra inferior y alternar entre los fragmentos <code>InicioFragment</code>, <code>HistorialFragment</code> y <code>UsuariosFragment</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>onCreate(Bundle)</code></td>
+<td>Configura la barra, crea los fragmentos la primera vez o restaura la pestaña activa.</td>
+</tr>
+<tr>
+<td><code>onSaveInstanceState(Bundle)</code></td>
+<td>Guarda la etiqueta de la pantalla activa.</td>
+</tr>
+<tr>
+<td><code>onResume()</code></td>
+<td>Llama a <code>recargarPantallas()</code> para refrescar los datos.</td>
+</tr>
+<tr>
+<td><code>recargarPantallas()</code></td>
+<td>Recorre los fragmentos y ejecuta <code>recargar()</code> en los que implementan <code>PantallaRecargable</code>.</td>
+</tr>
+<tr>
+<td><code>configurarBarra()</code></td>
+<td>Asocia cada ítem del menú con su fragmento.</td>
+</tr>
+<tr>
+<td><code>crearPantallas()</code></td>
+<td>Agrega los tres fragmentos y oculta Gastos y Usuario.</td>
+</tr>
+<tr>
+<td><code>mostrarPantalla(String)</code></td>
+<td>Oculta los demás fragmentos, muestra el destino y lo recarga.</td>
+</tr>
+<tr>
+<td><code>idDe(String)</code></td>
+<td>Convierte una etiqueta interna en el identificador del menú.</td>
+</tr>
+</tbody></table>
+<h3>3.6.3. <code>InicioFragment</code></h3>
+<p><strong>Responsabilidad:</strong> mostrar el resumen del usuario activo y ofrecer las acciones de cámara, gasto manual y saldo.</p>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>onCreate(Bundle)</code></td>
+<td>Obtiene la instancia de la base de datos y registra los lanzadores de cámara y permiso.</td>
+</tr>
+<tr>
+<td><code>onViewCreated(...)</code></td>
+<td>Vincula vistas y asigna los listeners de los botones.</td>
+</tr>
+<tr>
+<td><code>recargar()</code></td>
+<td>Consulta usuario, total gastado y cantidad de gastos; actualiza saldo y resumen.</td>
+</tr>
+<tr>
+<td><code>solicitarCamara()</code></td>
+<td>Verifica el permiso y lo solicita si es necesario.</td>
+</tr>
+<tr>
+<td><code>abrirCamara()</code></td>
+<td>Crea el archivo temporal, obtiene su URI y abre la cámara.</td>
+</tr>
+<tr>
+<td><code>procesarFoto(boolean)</code></td>
+<td>Valida la foto y abre el formulario con la URI y la ruta.</td>
+</tr>
+<tr>
+<td><code>abrirFormulario(String[])</code></td>
+<td>Inicia <code>NuevoGastoActivity</code> con extras opcionales.</td>
+</tr>
+<tr>
+<td><code>mostrarDialogoSaldo()</code></td>
+<td>Infla el diálogo, valida el monto y actualiza el saldo.</td>
+</tr>
+<tr>
+<td><code>mostrarDialogoPermiso()</code></td>
+<td>Explica el rechazo del permiso y ofrece abrir los ajustes.</td>
+</tr>
+</tbody></table>
+<p><strong>Estado guardado:</strong> <code>KEY_URI</code> y <code>KEY_RUTA</code> conservan la fotografía pendiente si el sistema recrea el fragmento.</p>
+<h3>3.6.4. <code>HistorialFragment</code></h3>
+<p><strong>Responsabilidad:</strong> mostrar y administrar los gastos del usuario activo.</p>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>onViewCreated(...)</code></td>
+<td>Configura el <code>RecyclerView</code>, el adaptador y el estado vacío.</td>
+</tr>
+<tr>
+<td><code>recargar()</code></td>
+<td>Consulta los últimos 100 gastos y actualiza la lista.</td>
+</tr>
+<tr>
+<td><code>onEliminar(Gasto)</code></td>
+<td>Muestra la confirmación de eliminación.</td>
+</tr>
+<tr>
+<td><code>onVerFoto(Gasto)</code></td>
+<td>Carga la imagen y abre el diálogo de fotografía.</td>
+</tr>
+<tr>
+<td><code>eliminarGasto(Gasto)</code></td>
+<td>Elimina el registro, borra la foto y recarga la lista.</td>
+</tr>
+</tbody></table>
+<h3>3.6.5. <code>UsuariosFragment</code></h3>
+<p><strong>Responsabilidad:</strong> seleccionar el usuario activo y administrar los perfiles.</p>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>recargar()</code></td>
+<td>Consulta todos los usuarios y actualiza el <code>Spinner</code> sin disparar eventos durante la carga.</td>
+</tr>
+<tr>
+<td><code>usuarioActual()</code></td>
+<td>Obtiene el usuario activo desde la sesión y la base de datos.</td>
+</tr>
+<tr>
+<td><code>mostrarDialogoUsuario(Usuario)</code></td>
+<td>Abre el diálogo de alta o edición y valida el nombre.</td>
+</tr>
+<tr>
+<td><code>confirmarEliminar()</code></td>
+<td>Verifica que no sea el último usuario y solicita confirmación.</td>
+</tr>
+<tr>
+<td><code>eliminarUsuario(Usuario)</code></td>
+<td>Elimina gastos, fotos y usuario; selecciona o crea un reemplazo.</td>
+</tr>
+<tr>
+<td><code>notificarActividad()</code></td>
+<td>Solicita a <code>MainActivity</code> recargar las demás pantallas.</td>
+</tr>
+</tbody></table>
+<h3>3.6.6. <code>NuevoGastoActivity</code></h3>
+<p><strong>Responsabilidad:</strong> capturar y guardar un gasto con concepto, monto, fotografía opcional y ubicación.</p>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>onCreate(Bundle)</code></td>
+<td>Obtiene el usuario activo, recupera extras, vincula vistas y configura permisos.</td>
+</tr>
+<tr>
+<td><code>mostrarFoto()</code></td>
+<td>Decodifica y muestra la vista previa si existe una URI.</td>
+</tr>
+<tr>
+<td><code>buscarUbicacion()</code></td>
+<td>Verifica el permiso y solicita ubicación.</td>
+</tr>
+<tr>
+<td><code>procesarPermisos(Map)</code></td>
+<td>Interpreta el resultado de los permisos y solicita la ubicación si se concedió.</td>
+</tr>
+<tr>
+<td><code>pedirUbicacion()</code></td>
+<td>Llama a <code>UbicacionHelper.obtener()</code> y actualiza el texto de estado.</td>
+</tr>
+<tr>
+<td><code>guardar()</code></td>
+<td>Valida concepto, monto y saldo; inserta el gasto y finaliza.</td>
+</tr>
+<tr>
+<td><code>cancelar()</code></td>
+<td>Borra la foto temporal si no se guardó y finaliza.</td>
+</tr>
+<tr>
+<td><code>fechaActual()</code></td>
+<td>Genera la fecha con formato <code>dd/MM/yyyy HH:mm</code>.</td>
+</tr>
+</tbody></table>
+<h3>3.6.7. <code>GastoAdapter</code></h3>
+<p><strong>Responsabilidad:</strong> renderizar cada fila del historial y cargar las miniaturas de forma asíncrona.</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>OnGastoListener</code></td>
+<td>Contrato con <code>onEliminar()</code> y <code>onVerFoto()</code>.</td>
+</tr>
+<tr>
+<td><code>actualizarLista(List&lt;Gasto&gt;)</code></td>
+<td>Reemplaza el contenido y notifica al <code>RecyclerView</code>.</td>
+</tr>
+<tr>
+<td><code>onCreateViewHolder(...)</code></td>
+<td>Infla <code>item_gasto.xml</code>.</td>
+</tr>
+<tr>
+<td><code>onBindViewHolder(...)</code></td>
+<td>Asigna concepto, fecha, monto, ubicación y eventos.</td>
+</tr>
+<tr>
+<td><code>cargarMiniatura(...)</code></td>
+<td>Decodifica la imagen en un ejecutor de dos hilos y actualiza la vista en el hilo principal.</td>
+</tr>
+</tbody></table>
+<p>La miniatura se limita a 250 px, se usa <code>CENTER_CROP</code> cuando hay imagen y <code>CENTER_INSIDE</code> cuando no la hay. La etiqueta <code>tag</code> de la vista evita asignar una imagen que ya no corresponde a la fila reciclada.</p>
+<h3>3.6.8. <code>DatabaseHelper</code></h3>
+<p><strong>Responsabilidad:</strong> crear, migrar y consultar la base de datos SQLite.</p>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>getInstancia(Context)</code></td>
+<td>Devuelve una instancia única con doble verificación.</td>
+</tr>
+<tr>
+<td><code>onConfigure(SQLiteDatabase)</code></td>
+<td>Activa las llaves foráneas.</td>
+</tr>
+<tr>
+<td><code>onCreate(SQLiteDatabase)</code></td>
+<td>Crea las tablas, índices y el usuario inicial.</td>
+</tr>
+<tr>
+<td><code>onUpgrade(...)</code></td>
+<td>Migra de versiones anteriores y agrega la columna <code>ubicacion</code> en la versión 4.</td>
+</tr>
+<tr>
+<td><code>crearUsuario(...)</code></td>
+<td>Inserta un usuario con saldo inicial.</td>
+</tr>
+<tr>
+<td><code>obtenerTodosLosUsuarios()</code></td>
+<td>Lista los usuarios ordenados por <code>id</code>.</td>
+</tr>
+<tr>
+<td><code>obtenerUsuario(long)</code></td>
+<td>Busca un usuario por identificador.</td>
+</tr>
+<tr>
+<td><code>contarUsuarios()</code></td>
+<td>Cuenta los usuarios registrados.</td>
+</tr>
+<tr>
+<td><code>actualizarUsuario(...)</code></td>
+<td>Actualiza nombre y correo.</td>
+</tr>
+<tr>
+<td><code>sumarSaldoUsuario(...)</code></td>
+<td>Incrementa el saldo base.</td>
+</tr>
+<tr>
+<td><code>eliminarUsuario(...)</code></td>
+<td>Elimina gastos y usuario en una transacción.</td>
+</tr>
+<tr>
+<td><code>insertarGasto(...)</code></td>
+<td>Inserta un gasto con foto y ubicación opcionales.</td>
+</tr>
+<tr>
+<td><code>obtenerGastosDeUsuario(...)</code></td>
+<td>Lista todos los gastos de un usuario.</td>
+</tr>
+<tr>
+<td><code>obtenerUltimosGastosDeUsuario(...)</code></td>
+<td>Lista los gastos con límite.</td>
+</tr>
+<tr>
+<td><code>obtenerTotalGastosDeUsuario(...)</code></td>
+<td>Suma los montos de los gastos.</td>
+</tr>
+<tr>
+<td><code>contarGastosDeUsuario(...)</code></td>
+<td>Cuenta los gastos.</td>
+</tr>
+<tr>
+<td><code>eliminarGasto(...)</code></td>
+<td>Elimina un gasto validando el usuario.</td>
+</tr>
+</tbody></table>
+<h3>3.6.9. Modelos</h3>
+<ul>
+<li><strong><code>Usuario</code>:</strong> <code>id</code>, <code>nombre</code>, <code>correo</code>, <code>saldo</code>. Es un POJO con getters y setters.</li>
+<li><strong><code>Gasto</code>:</strong> <code>id</code>, <code>usuarioId</code>, <code>concepto</code>, <code>monto</code>, <code>fecha</code>, <code>imagenUri</code>, <code>ubicacion</code>. Incluye <code>tieneImagen()</code> y <code>tieneUbicacion()</code>.</li>
+</ul>
+<h3>3.6.10. Utilidades</h3>
+<table>
+<thead>
+<tr>
+<th>Clase</th>
+<th>Responsabilidad</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Sesion</code></td>
+<td>Guarda y valida el usuario activo en <code>SharedPreferences</code>.</td>
+</tr>
+<tr>
+<td><code>Montos</code></td>
+<td>Parsea montos (acepta <code>$</code>, espacios y coma decimal) y los formatea en <code>es_MX</code>.</td>
+</tr>
+<tr>
+<td><code>FotoUtils</code></td>
+<td>Crea archivos de ticket, obtiene URIs con <code>FileProvider</code> y borra archivos.</td>
+</tr>
+<tr>
+<td><code>ImagenUtils</code></td>
+<td>Decodifica imágenes con muestreo y configuración <code>RGB_565</code>.</td>
+</tr>
+<tr>
+<td><code>UbicacionHelper</code></td>
+<td>Solicita la ubicación, aplica un tiempo máximo y geocodifica la dirección.</td>
+</tr>
+<tr>
+<td><code>PantallaRecargable</code></td>
+<td>Interfaz con <code>recargar()</code> para las pantallas que dependen de datos.</td>
+</tr>
+</tbody></table>
+<h2 id="3-7-flujos-de-ejecucion">3.7. Flujos de ejecución</h2>
+<h3>3.7.1. Arranque</h3>
+<ol>
+<li><code>SplashActivity.onCreate()</code> infla la pantalla y programa la apertura de <code>MainActivity</code>.</li>
+<li><code>MainActivity.onCreate()</code> infla el contenedor, configura la barra y crea los fragmentos.</li>
+<li><code>InicioFragment.recargar()</code> obtiene el usuario activo y calcula el saldo disponible.</li>
+<li>Los fragmentos de Gastos y Usuario se crean ocultos.</li>
+</ol>
+<h3>3.7.2. Registro de un gasto con fotografía</h3>
+<figure>
+  <img src="diagramas/secuencia-registro.svg" alt="Secuencia de registro de un gasto">
+  <figcaption>Figura 16. Secuencia de colaboración entre la interfaz, la cámara, la ubicación y la base de datos.</figcaption>
+</figure>
+
+<h3>3.7.3. Cambio de usuario</h3>
+<ol>
+<li><code>UsuariosFragment</code> detecta la selección del <code>Spinner</code>.</li>
+<li>Guarda el <code>id</code> en <code>Sesion</code>.</li>
+<li>Llama a <code>MainActivity.recargarPantallas()</code>.</li>
+<li><code>InicioFragment</code>, <code>HistorialFragment</code> y <code>UsuariosFragment</code> vuelven a consultar sus datos.</li>
+<li>El panel y el historial muestran la información del nuevo perfil.</li>
+</ol>
+<h3>3.7.4. Eliminación de un usuario</h3>
+<ol>
+<li><code>UsuariosFragment</code> verifica que exista más de un usuario.</li>
+<li>Obtiene los gastos del usuario para borrar sus fotos.</li>
+<li><code>DatabaseHelper.eliminarUsuario()</code> elimina gastos y usuario en una transacción.</li>
+<li>Se eliminan los archivos de imagen.</li>
+<li>Se selecciona el primer usuario restante o se crea “Usuario principal”.</li>
+<li>Se actualiza la sesión y se recargan las pantallas.</li>
+</ol>
+<h2 id="3-8-persistencia-y-archivos">3.8. Persistencia y archivos</h2>
+<table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Ubicación</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Base de datos</td>
+<td><code>pocketticket.db</code> en el almacenamiento privado</td>
+<td>Usuarios y gastos.</td>
+</tr>
+<tr>
+<td>Preferencias</td>
+<td><code>SharedPreferences</code> llamado <code>sesion</code></td>
+<td><code>usuario_id</code> del perfil activo.</td>
+</tr>
+<tr>
+<td>Fotografías</td>
+<td><code>getExternalFilesDir(DIRECTORY_PICTURES)/tickets</code> o <code>files/tickets</code></td>
+<td>Archivos <code>TICKET_yyyyMMdd_HHmmss.jpg</code>.</td>
+</tr>
+<tr>
+<td>URI compartida</td>
+<td><code>FileProvider</code> con autoridad <code>com.app.pocketticket.fileprovider</code></td>
+<td>Acceso temporal de la cámara al archivo.</td>
+</tr>
+</tbody></table>
+<p>Las fotografías no se guardan en la galería pública. Si el usuario cancela el formulario, el archivo temporal se elimina. Si elimina un gasto o un usuario, también se eliminan las imágenes asociadas.</p>
+<h2 id="3-9-manejo-de-permisos-y-ubicacion">3.9. Manejo de permisos y ubicación</h2>
+<ul>
+<li><strong>Cámara:</strong> se comprueba con <code>ContextCompat.checkSelfPermission</code>; si no está concedido, se lanza <code>RequestPermission</code>.</li>
+<li><strong>Ubicación:</strong> se solicitan <code>ACCESS_FINE_LOCATION</code> y <code>ACCESS_COARSE_LOCATION</code> con <code>RequestMultiplePermissions</code>.</li>
+<li><strong>Ubicación reciente:</strong> si la última ubicación tiene menos de 10 minutos, se usa directamente.</li>
+<li><strong>Ubicación actual:</strong> se intenta con <code>getCurrentLocation</code> en Android 11+ o <code>requestSingleUpdate</code> en versiones anteriores.</li>
+<li><strong>Tiempo máximo:</strong> después de 8 segundos se usa la última ubicación conocida o se devuelve <code>null</code>.</li>
+<li><strong>Geocodificación:</strong> se ejecuta en un hilo secundario; en Android 13+ se usa la API asíncrona <code>GeocodeListener</code>.</li>
+<li><strong>Fallback:</strong> si no hay dirección, se guardan las coordenadas con formato <code>latitud, longitud</code> con cuatro decimales.</li>
+</ul>
+<h2 id="3-10-validaciones-y-manejo-de-errores">3.10. Validaciones y manejo de errores</h2>
+<table>
+<thead>
+<tr>
+<th>Validación</th>
+<th>Implementación</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Concepto obligatorio</td>
+<td><code>NuevoGastoActivity.guardar()</code> comprueba que el texto no esté vacío.</td>
+</tr>
+<tr>
+<td>Monto mayor a cero</td>
+<td><code>Montos.valido()</code> comprueba <code>monto &gt; 0</code>, no NaN y no infinito.</td>
+</tr>
+<tr>
+<td>Saldo suficiente</td>
+<td>Compara el monto con <code>usuario.saldo - totalGastado</code>.</td>
+</tr>
+<tr>
+<td>Nombre de usuario obligatorio</td>
+<td><code>UsuariosFragment</code> valida antes de crear o actualizar.</td>
+</tr>
+<tr>
+<td>Último usuario</td>
+<td><code>contarUsuarios() &lt;= 1</code> impide la eliminación.</td>
+</tr>
+<tr>
+<td>Foto válida</td>
+<td>Comprueba que el archivo exista, tenga tamaño y que la URI no sea nula.</td>
+</tr>
+<tr>
+<td>Errores de base de datos</td>
+<td>Los métodos de escritura capturan excepciones y devuelven <code>-1</code> o <code>false</code>.</td>
+</tr>
+</tbody></table>
+<h2 id="3-11-compilacion-y-ejecucion">3.11. Compilación y ejecución</h2>
+<h3>3.11.1. Requisitos</h3>
+<ul>
+<li>Android Studio con JDK 21 o compatible.</li>
+<li>Android SDK con la plataforma 34 instalada.</li>
+<li>Gradle 8.7 (se descarga mediante el wrapper).</li>
+</ul>
+<h3>3.11.2. Comandos</h3>
+<pre><code class="language-bash"># Compilar la variante de depuración
+./gradlew assembleDebug
+
+# Instalar en un dispositivo o emulador conectado
+./gradlew installDebug
+
+# Limpiar y compilar
+./gradlew clean assembleDebug
+</code></pre>
+<p>El APK de depuración se genera en:</p>
+<pre><code class="language-text">app/build/outputs/apk/debug/app-debug.apk
+</code></pre>
+<h3>3.11.3. Nota de configuración local</h3>
+<p>En el entorno de desarrollo utilizado para esta documentación fue necesario ajustar dos archivos locales, que no forman parte de la lógica de la aplicación:</p>
+<ul>
+<li><code>local.properties</code> con <code>sdk.dir</code> apuntando al SDK de Android.</li>
+<li><code>.gradle/config.properties</code> con <code>java.home</code> apuntando al JDK utilizado por Gradle.</li>
+</ul>
+<p>También se debe verificar que <code>gradlew</code> tenga permiso de ejecución.</p>
+<h2 id="3-12-inventario-de-archivos-fuente">3.12. Inventario de archivos fuente</h2>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th align="right">Líneas</th>
+<th>Tipo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>DatabaseHelper.java</code></td>
+<td align="right">423</td>
+<td>Acceso a datos</td>
+</tr>
+<tr>
+<td><code>FotoUtils.java</code></td>
+<td align="right">90</td>
+<td>Utilidad</td>
+</tr>
+<tr>
+<td><code>GastoAdapter.java</code></td>
+<td align="right">160</td>
+<td>Adaptador</td>
+</tr>
+<tr>
+<td><code>Gasto.java</code></td>
+<td align="right">75</td>
+<td>Modelo</td>
+</tr>
+<tr>
+<td><code>HistorialFragment.java</code></td>
+<td align="right">151</td>
+<td>Fragmento</td>
+</tr>
+<tr>
+<td><code>ImagenUtils.java</code></td>
+<td align="right">65</td>
+<td>Utilidad</td>
+</tr>
+<tr>
+<td><code>InicioFragment.java</code></td>
+<td align="right">294</td>
+<td>Fragmento</td>
+</tr>
+<tr>
+<td><code>MainActivity.java</code></td>
+<td align="right">146</td>
+<td>Actividad</td>
+</tr>
+<tr>
+<td><code>Montos.java</code></td>
+<td align="right">43</td>
+<td>Utilidad</td>
+</tr>
+<tr>
+<td><code>NuevoGastoActivity.java</code></td>
+<td align="right">206</td>
+<td>Actividad</td>
+</tr>
+<tr>
+<td><code>PantallaRecargable.java</code></td>
+<td align="right">5</td>
+<td>Interfaz</td>
+</tr>
+<tr>
+<td><code>Sesion.java</code></td>
+<td align="right">48</td>
+<td>Utilidad</td>
+</tr>
+<tr>
+<td><code>SplashActivity.java</code></td>
+<td align="right">40</td>
+<td>Actividad</td>
+</tr>
+<tr>
+<td><code>UbicacionHelper.java</code></td>
+<td align="right">278</td>
+<td>Utilidad</td>
+</tr>
+<tr>
+<td><code>Usuario.java</code></td>
+<td align="right">40</td>
+<td>Modelo</td>
+</tr>
+<tr>
+<td><code>UsuariosFragment.java</code></td>
+<td align="right">282</td>
+<td>Fragmento</td>
+</tr>
+</tbody></table>
+<h2 id="3-13-limitaciones-tecnicas-y-mejoras-sugeridas">3.13. Limitaciones técnicas y mejoras sugeridas</h2>
+<ul>
+<li><strong>Pruebas automatizadas:</strong> el proyecto no incluye pruebas unitarias ni de instrumentación; se recomienda agregar pruebas para <code>Montos</code>, <code>DatabaseHelper</code> y los flujos principales.</li>
+<li><strong>Fechas:</strong> la fecha se almacena como texto de presentación, lo que dificulta ordenar y filtrar por rango. Se recomienda almacenar un valor ISO 8601 o una marca de tiempo.</li>
+<li><strong>Dinero:</strong> se utilizan <code>double</code> para los montos. Para producción financiera conviene usar enteros de centavos o <code>BigDecimal</code>.</li>
+<li><strong>Arquitectura:</strong> no se utiliza un <code>ViewModel</code> ni un repositorio formal; la lógica de datos está acoplada a los fragmentos.</li>
+<li><strong>Edición de gastos:</strong> no existe una pantalla para modificar un gasto ya registrado.</li>
+<li><strong>Reportes:</strong> no hay exportación ni gráficas.</li>
+<li><strong>Concurrencia:</strong> las operaciones de base de datos se ejecutan en el hilo principal; para volúmenes mayores conviene moverlas a un hilo de trabajo.</li>
+<li><strong>Seguridad:</strong> las fotografías están en almacenamiento privado, pero no se cifran.</li>
+<li><strong>Accesibilidad:</strong> se pueden agregar pruebas con TalkBack y mejorar la navegación por teclado.</li>
+</ul>
+</section>
+<section class="chapter"><h1 id="4-modelo-de-base-de-datos">4. Modelo de Base de Datos</h1>
+<h2 id="4-1-introduccion">4.1. Introducción</h2>
+<p>PocketTicket utiliza <strong>SQLite</strong>, el motor de base de datos embebido de Android, para almacenar la información de usuarios y gastos. La base de datos se llama <code>pocketticket.db</code>, se encuentra en el almacenamiento privado de la aplicación y se administra mediante la clase <code>DatabaseHelper</code>, que extiende <code>SQLiteOpenHelper</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Motor</td>
+<td>SQLite</td>
+</tr>
+<tr>
+<td>Nombre de la base</td>
+<td><code>pocketticket.db</code></td>
+</tr>
+<tr>
+<td>Versión del esquema</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Clase administradora</td>
+<td><code>com.app.pocketticket.DatabaseHelper</code></td>
+</tr>
+<tr>
+<td>Llaves foráneas</td>
+<td>Activadas en <code>onConfigure()</code></td>
+</tr>
+<tr>
+<td>Entidades</td>
+<td><code>usuarios</code>, <code>gastos</code></td>
+</tr>
+<tr>
+<td>Relación</td>
+<td>Un usuario tiene muchos gastos (1:N)</td>
+</tr>
+</tbody></table>
+<h2 id="4-2-modelo-conceptual">4.2. Modelo conceptual</h2>
+<p>El modelo conceptual se compone de dos entidades:</p>
+<ul>
+<li><strong>Usuario:</strong> representa un perfil local con nombre, correo, saldo base y fecha de creación.</li>
+<li><strong>Gasto:</strong> representa una erogación asociada a un usuario, con concepto, monto, fecha, fotografía opcional y ubicación opcional.</li>
+</ul>
+<p>Un usuario puede tener cero o muchos gastos. Cada gasto pertenece exactamente a un usuario. La relación se implementa con la columna <code>gastos.usuario_id</code>, que referencia <code>usuarios.id</code> con <code>ON DELETE CASCADE</code>.</p>
+<figure>
+  <img src="diagramas/modelo-er.svg" alt="Diagrama entidad-relación de PocketTicket">
+  <figcaption>Figura 17. Diagrama entidad-relación de la base de datos de PocketTicket.</figcaption>
+</figure>
+
+<h3>4.2.1. Cardinalidad</h3>
+<table>
+<thead>
+<tr>
+<th>Relación</th>
+<th>Cardinalidad</th>
+<th>Participación</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Usuario — Gasto</td>
+<td>1 : N</td>
+<td>Un usuario puede registrar muchos gastos; un gasto pertenece a un solo usuario.</td>
+</tr>
+<tr>
+<td>Usuario — Gasto</td>
+<td>1 : 0..N</td>
+<td>Un usuario puede no tener gastos.</td>
+</tr>
+<tr>
+<td>Gasto — Usuario</td>
+<td>N : 1</td>
+<td>Todo gasto requiere un usuario existente.</td>
+</tr>
+</tbody></table>
+<h2 id="4-3-modelo-relacional">4.3. Modelo relacional</h2>
+<h3>4.3.1. Tabla <code>usuarios</code></h3>
+<table>
+<thead>
+<tr>
+<th>Columna</th>
+<th>Tipo SQLite</th>
+<th>Restricciones</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>INTEGER</td>
+<td>PRIMARY KEY AUTOINCREMENT</td>
+<td>Identificador único del usuario.</td>
+</tr>
+<tr>
+<td><code>nombre</code></td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>Nombre visible del perfil.</td>
+</tr>
+<tr>
+<td><code>correo</code></td>
+<td>TEXT</td>
+<td>—</td>
+<td>Correo opcional; se guarda como cadena vacía si no se proporciona.</td>
+</tr>
+<tr>
+<td><code>saldo</code></td>
+<td>REAL</td>
+<td>NOT NULL DEFAULT 5000</td>
+<td>Saldo base asignado al usuario. No es el saldo disponible final.</td>
+</tr>
+<tr>
+<td><code>creado_en</code></td>
+<td>TEXT</td>
+<td>—</td>
+<td>Marca de tiempo de creación en milisegundos desde epoch, almacenada como texto.</td>
+</tr>
+</tbody></table>
+<h3>4.3.2. Tabla <code>gastos</code></h3>
+<table>
+<thead>
+<tr>
+<th>Columna</th>
+<th>Tipo SQLite</th>
+<th>Restricciones</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>INTEGER</td>
+<td>PRIMARY KEY AUTOINCREMENT</td>
+<td>Identificador único del gasto.</td>
+</tr>
+<tr>
+<td><code>concepto</code></td>
+<td>TEXT</td>
+<td>—</td>
+<td>Nombre del comercio o descripción del gasto.</td>
+</tr>
+<tr>
+<td><code>monto</code></td>
+<td>REAL</td>
+<td>—</td>
+<td>Monto del gasto en pesos.</td>
+</tr>
+<tr>
+<td><code>fecha</code></td>
+<td>TEXT</td>
+<td>—</td>
+<td>Fecha y hora con formato <code>dd/MM/yyyy HH:mm</code>.</td>
+</tr>
+<tr>
+<td><code>imagen_uri</code></td>
+<td>TEXT</td>
+<td>—</td>
+<td>URI de la fotografía del ticket; puede ser <code>NULL</code>.</td>
+</tr>
+<tr>
+<td><code>ubicacion</code></td>
+<td>TEXT</td>
+<td>—</td>
+<td>Dirección corta o coordenadas; puede ser <code>NULL</code>.</td>
+</tr>
+<tr>
+<td><code>usuario_id</code></td>
+<td>INTEGER</td>
+<td>NOT NULL DEFAULT 1, FOREIGN KEY</td>
+<td>Usuario propietario del gasto.</td>
+</tr>
+</tbody></table>
+<h3>4.3.3. Diagrama relacional textual</h3>
+<pre><code class="language-text">usuarios (id PK, nombre, correo, saldo, creado_en)
+             │
+             │ 1
+             │
+             │ N
+gastos (id PK, concepto, monto, fecha, imagen_uri, ubicacion, usuario_id FK)
+</code></pre>
+<h2 id="4-4-diccionario-de-datos-detallado">4.4. Diccionario de datos detallado</h2>
+<h3>4.4.1. <code>usuarios.id</code></h3>
+<ul>
+<li><strong>Tipo:</strong> entero de 64 bits.</li>
+<li><strong>Dominio:</strong> entero positivo generado automáticamente.</li>
+<li><strong>Uso:</strong> identificador del perfil y llave foránea en <code>gastos.usuario_id</code>.</li>
+<li><strong>Regla:</strong> no se reutiliza después de una eliminación.</li>
+</ul>
+<h3>4.4.2. <code>usuarios.nombre</code></h3>
+<ul>
+<li><strong>Tipo:</strong> texto.</li>
+<li><strong>Dominio:</strong> cadena no vacía.</li>
+<li><strong>Uso:</strong> se muestra en el panel, en el selector de usuarios y en los mensajes.</li>
+<li><strong>Validación:</strong> la interfaz impide guardar un nombre vacío.</li>
+</ul>
+<h3>4.4.3. <code>usuarios.correo</code></h3>
+<ul>
+<li><strong>Tipo:</strong> texto.</li>
+<li><strong>Dominio:</strong> cadena vacía o correo electrónico.</li>
+<li><strong>Uso:</strong> dato de contacto opcional.</li>
+<li><strong>Validación:</strong> el campo usa <code>inputType=&quot;textEmailAddress&quot;</code>, pero la base no impone unicidad ni formato.</li>
+</ul>
+<h3>4.4.4. <code>usuarios.saldo</code></h3>
+<ul>
+<li><strong>Tipo:</strong> número real.</li>
+<li><strong>Dominio:</strong> valor monetario.</li>
+<li><strong>Valor inicial:</strong> 5000.0.</li>
+<li><strong>Uso:</strong> saldo base del usuario. El saldo disponible se calcula como <code>saldo - SUM(gastos.monto)</code>.</li>
+<li><strong>Actualización:</strong> se incrementa con la acción “Agregar saldo”; no se descuenta directamente al registrar un gasto.</li>
+</ul>
+<h3>4.4.5. <code>usuarios.creado_en</code></h3>
+<ul>
+<li><strong>Tipo:</strong> texto.</li>
+<li><strong>Contenido:</strong> <code>System.currentTimeMillis()</code> convertido a cadena.</li>
+<li><strong>Uso:</strong> auditoría básica de creación.</li>
+<li><strong>Observación:</strong> no se usa para ordenar ni para mostrar fechas.</li>
+</ul>
+<h3>4.4.6. <code>gastos.id</code></h3>
+<ul>
+<li><strong>Tipo:</strong> entero de 64 bits.</li>
+<li><strong>Uso:</strong> identificador del gasto y criterio de orden descendente del historial.</li>
+</ul>
+<h3>4.4.7. <code>gastos.concepto</code></h3>
+<ul>
+<li><strong>Tipo:</strong> texto.</li>
+<li><strong>Dominio:</strong> cadena no vacía.</li>
+<li><strong>Uso:</strong> nombre del comercio o descripción.</li>
+<li><strong>Validación:</strong> obligatorio en la interfaz.</li>
+</ul>
+<h3>4.4.8. <code>gastos.monto</code></h3>
+<ul>
+<li><strong>Tipo:</strong> número real.</li>
+<li><strong>Dominio:</strong> mayor que cero.</li>
+<li><strong>Uso:</strong> cantidad gastada.</li>
+<li><strong>Validación:</strong> <code>Montos.valido()</code> y comparación con el saldo disponible.</li>
+</ul>
+<h3>4.4.9. <code>gastos.fecha</code></h3>
+<ul>
+<li><strong>Tipo:</strong> texto.</li>
+<li><strong>Formato:</strong> <code>dd/MM/yyyy HH:mm</code> con la configuración regional del dispositivo.</li>
+<li><strong>Uso:</strong> se muestra directamente en la lista.</li>
+<li><strong>Observación:</strong> al ser texto, no se ordena cronológicamente en SQL; el historial se ordena por <code>id DESC</code>.</li>
+</ul>
+<h3>4.4.10. <code>gastos.imagen_uri</code></h3>
+<ul>
+<li><strong>Tipo:</strong> texto.</li>
+<li><strong>Contenido:</strong> URI <code>content://</code> generada por <code>FileProvider</code>, por ejemplo <code>content://com.app.pocketticket.fileprovider/tickets_externos/TICKET_20261201_183000.jpg</code>.</li>
+<li><strong>Uso:</strong> cargar la miniatura y la fotografía ampliada.</li>
+<li><strong>Nulabilidad:</strong> <code>NULL</code> cuando el gasto es manual.</li>
+</ul>
+<h3>4.4.11. <code>gastos.ubicacion</code></h3>
+<ul>
+<li><strong>Tipo:</strong> texto.</li>
+<li><strong>Contenido:</strong> dirección corta (por ejemplo, “Av. Juárez, Centro”) o coordenadas “19.4326, -99.1332”.</li>
+<li><strong>Uso:</strong> mostrar el lugar del gasto.</li>
+<li><strong>Nulabilidad:</strong> <code>NULL</code> si no hay permiso, proveedor o resultado.</li>
+</ul>
+<h3>4.4.12. <code>gastos.usuario_id</code></h3>
+<ul>
+<li><strong>Tipo:</strong> entero de 64 bits.</li>
+<li><strong>Restricción:</strong> <code>NOT NULL</code>, valor por defecto 1.</li>
+<li><strong>Llave foránea:</strong> referencia <code>usuarios.id</code> con <code>ON DELETE CASCADE</code>.</li>
+<li><strong>Uso:</strong> aislar los gastos por usuario.</li>
+</ul>
+<h2 id="4-5-ddl-de-creacion">4.5. DDL de creación</h2>
+<pre><code class="language-sql">CREATE TABLE IF NOT EXISTS usuarios (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT NOT NULL,
+    correo TEXT,
+    saldo REAL NOT NULL DEFAULT 5000,
+    creado_en TEXT
+);
+
+CREATE TABLE IF NOT EXISTS gastos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    concepto TEXT,
+    monto REAL,
+    fecha TEXT,
+    imagen_uri TEXT,
+    ubicacion TEXT,
+    usuario_id INTEGER NOT NULL DEFAULT 1,
+    FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_gastos_usuario ON gastos(usuario_id);
+CREATE INDEX IF NOT EXISTS idx_gastos_fecha ON gastos(fecha);
+</code></pre>
+<h2 id="4-6-indices">4.6. Índices</h2>
+<table>
+<thead>
+<tr>
+<th>Índice</th>
+<th>Columna</th>
+<th>Propósito</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>idx_gastos_usuario</code></td>
+<td><code>gastos.usuario_id</code></td>
+<td>Acelerar las consultas por usuario activo.</td>
+</tr>
+<tr>
+<td><code>idx_gastos_fecha</code></td>
+<td><code>gastos.fecha</code></td>
+<td>Apoyar futuras consultas por fecha.</td>
+</tr>
+</tbody></table>
+<p>La llave primaria de cada tabla crea automáticamente un índice único. SQLite también puede usar el índice de <code>usuario_id</code> para las sumas y conteos filtrados por usuario.</p>
+<h2 id="4-7-restricciones-e-integridad">4.7. Restricciones e integridad</h2>
+<table>
+<thead>
+<tr>
+<th>Restricción</th>
+<th>Implementación</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Identificador único</td>
+<td><code>PRIMARY KEY AUTOINCREMENT</code></td>
+<td>Cada usuario y gasto tiene un <code>id</code> único.</td>
+</tr>
+<tr>
+<td>Nombre de usuario obligatorio</td>
+<td><code>usuarios.nombre NOT NULL</code> y validación de interfaz</td>
+<td>No se crean usuarios sin nombre.</td>
+</tr>
+<tr>
+<td>Saldo con valor por defecto</td>
+<td><code>usuarios.saldo NOT NULL DEFAULT 5000</code></td>
+<td>Todo usuario nuevo tiene saldo inicial.</td>
+</tr>
+<tr>
+<td>Gasto asociado a un usuario</td>
+<td><code>gastos.usuario_id NOT NULL</code> y llave foránea</td>
+<td>No se aceptan gastos huérfanos.</td>
+</tr>
+<tr>
+<td>Eliminación en cascada</td>
+<td><code>ON DELETE CASCADE</code></td>
+<td>Al borrar un usuario, SQLite elimina sus gastos.</td>
+</tr>
+<tr>
+<td>Integridad referencial</td>
+<td><code>setForeignKeyConstraintsEnabled(true)</code></td>
+<td>Android activa la comprobación de llaves foráneas en cada conexión.</td>
+</tr>
+<tr>
+<td>Eliminación explícita</td>
+<td><code>DatabaseHelper.eliminarUsuario()</code></td>
+<td>La aplicación borra primero los gastos y luego el usuario dentro de una transacción.</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Nota:</strong> aunque la llave foránea tiene <code>ON DELETE CASCADE</code>, la aplicación también elimina los gastos de forma explícita antes de borrar al usuario. Esto permite recuperar la lista de gastos para borrar sus fotografías y mantener la operación dentro de una transacción.</p>
+</blockquote>
+<h2 id="4-8-normalizacion">4.8. Normalización</h2>
+<p>El esquema se encuentra en <strong>tercera forma normal (3FN)</strong> para las entidades definidas:</p>
+<ul>
+<li><strong>1FN:</strong> todos los atributos contienen valores atómicos; no hay listas ni grupos repetidos.</li>
+<li><strong>2FN:</strong> cada tabla tiene una llave primaria simple (<code>id</code>) y todos los atributos dependen de ella.</li>
+<li><strong>3FN:</strong> no existen dependencias transitivas. El saldo disponible no se almacena porque depende de los gastos; se calcula mediante una consulta.</li>
+</ul>
+<p>La decisión de calcular el saldo disponible en lugar de almacenarlo evita anomalías de actualización cuando se insertan o eliminan gastos. El costo es una consulta adicional con <code>SUM</code>.</p>
+<h2 id="4-9-migraciones-y-versionado">4.9. Migraciones y versionado</h2>
+<h3>4.9.1. Versión 3: integración de usuarios</h3>
+<p>La migración <code>migrarAUsuarios()</code> se ejecuta cuando <code>oldVersion &lt; 3</code>:</p>
+<ol>
+<li>Crea la tabla <code>usuarios</code>.</li>
+<li>Calcula el saldo inicial sumando la tabla histórica <code>ingresos</code>, si existe.</li>
+<li>Crea el usuario “Usuario principal”.</li>
+<li>Renombra la tabla <code>gastos</code> a <code>gastos_anterior</code>.</li>
+<li>Crea la nueva tabla <code>gastos</code> con <code>usuario_id</code>.</li>
+<li>Copia los gastos anteriores asignándolos al usuario creado.</li>
+<li>Elimina la tabla temporal y la tabla <code>ingresos</code>.</li>
+<li>Crea los índices.</li>
+</ol>
+<h3>4.9.2. Versión 4: ubicación</h3>
+<p>Cuando <code>oldVersion &gt;= 3 &amp;&amp; oldVersion &lt; 4</code>, se ejecuta:</p>
+<pre><code class="language-sql">ALTER TABLE gastos ADD COLUMN ubicacion TEXT;
+</code></pre>
+<p>Esta migración conserva los gastos existentes y agrega el campo de ubicación sin pérdida de datos.</p>
+<h3>4.9.3. Evolución del esquema</h3>
+<table>
+<thead>
+<tr>
+<th>Versión</th>
+<th>Cambio</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 y 2</td>
+<td>Esquema inicial de gastos e ingresos (heredado).</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Usuarios, saldo base y relación <code>usuario_id</code>.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Columna <code>ubicacion</code> en gastos.</td>
+</tr>
+</tbody></table>
+<h2 id="4-10-operaciones-y-consultas">4.10. Operaciones y consultas</h2>
+<h3>4.10.1. Insertar un usuario</h3>
+<pre><code class="language-sql">INSERT INTO usuarios (nombre, correo, saldo, creado_en)
+VALUES (&#39;Ana&#39;, &#39;ana@correo.com&#39;, 5000, &#39;1764633000000&#39;);
+</code></pre>
+<h3>4.10.2. Consultar usuarios</h3>
+<pre><code class="language-sql">SELECT id, nombre, correo, saldo
+FROM usuarios
+ORDER BY id ASC;
+</code></pre>
+<h3>4.10.3. Actualizar nombre y correo</h3>
+<pre><code class="language-sql">UPDATE usuarios
+SET nombre = &#39;Ana María&#39;, correo = &#39;ana.maria@correo.com&#39;
+WHERE id = 1;
+</code></pre>
+<h3>4.10.4. Agregar saldo</h3>
+<pre><code class="language-sql">UPDATE usuarios
+SET saldo = saldo + 500
+WHERE id = 1;
+</code></pre>
+<h3>4.10.5. Insertar un gasto</h3>
+<pre><code class="language-sql">INSERT INTO gastos (usuario_id, concepto, monto, fecha, imagen_uri, ubicacion)
+VALUES (1, &#39;Súper La Esquina&#39;, 245.50, &#39;01/12/2026 18:30&#39;,
+        &#39;content://com.app.pocketticket.fileprovider/tickets_externos/TICKET_20261201_183000.jpg&#39;,
+        &#39;Av. Juárez, Centro&#39;);
+</code></pre>
+<h3>4.10.6. Consultar el historial de un usuario</h3>
+<pre><code class="language-sql">SELECT id, usuario_id, concepto, monto, fecha, imagen_uri, ubicacion
+FROM gastos
+WHERE usuario_id = ?
+ORDER BY id DESC
+LIMIT 100;
+</code></pre>
+<h3>4.10.7. Calcular el total gastado</h3>
+<pre><code class="language-sql">SELECT IFNULL(SUM(monto), 0)
+FROM gastos
+WHERE usuario_id = ?;
+</code></pre>
+<h3>4.10.8. Calcular el saldo disponible</h3>
+<pre><code class="language-sql">SELECT u.saldo - IFNULL(SUM(g.monto), 0) AS disponible
+FROM usuarios u
+LEFT JOIN gastos g ON g.usuario_id = u.id
+WHERE u.id = ?
+GROUP BY u.id;
+</code></pre>
+<p>La aplicación realiza el cálculo en dos consultas separadas: obtiene el usuario y después el total de gastos. El resultado es equivalente.</p>
+<h3>4.10.9. Contar gastos</h3>
+<pre><code class="language-sql">SELECT COUNT(*)
+FROM gastos
+WHERE usuario_id = ?;
+</code></pre>
+<h3>4.10.10. Eliminar un gasto</h3>
+<pre><code class="language-sql">DELETE FROM gastos
+WHERE id = ? AND usuario_id = ?;
+</code></pre>
+<h3>4.10.11. Eliminar un usuario y sus gastos</h3>
+<pre><code class="language-sql">BEGIN TRANSACTION;
+
+DELETE FROM gastos WHERE usuario_id = ?;
+DELETE FROM usuarios WHERE id = ?;
+
+COMMIT;
+</code></pre>
+<h2 id="4-11-datos-iniciales">4.11. Datos iniciales</h2>
+<p>Al crear la base de datos, <code>DatabaseHelper.onCreate()</code> inserta un usuario inicial:</p>
+<pre><code class="language-text">nombre: &quot;Usuario principal&quot;
+correo: &quot;&quot;
+saldo: 5000.0
+creado_en: marca de tiempo actual
+</code></pre>
+<p>Este usuario garantiza que la aplicación siempre tenga un perfil activo. Si el usuario activo guardado en <code>SharedPreferences</code> no existe, <code>Sesion.obtenerUsuarioValido()</code> selecciona el primero disponible o crea uno nuevo.</p>
+<h2 id="4-12-almacenamiento-complementario">4.12. Almacenamiento complementario</h2>
+<p>Además de SQLite, la aplicación utiliza:</p>
+<table>
+<thead>
+<tr>
+<th>Almacenamiento</th>
+<th>Clave / ruta</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>SharedPreferences</code> <code>sesion</code></td>
+<td><code>usuario_id</code></td>
+<td>Identificador del usuario activo.</td>
+</tr>
+<tr>
+<td>Almacenamiento externo privado</td>
+<td><code>Pictures/tickets/TICKET_*.jpg</code></td>
+<td>Fotografías de tickets.</td>
+</tr>
+<tr>
+<td>Almacenamiento interno</td>
+<td><code>files/tickets/TICKET_*.jpg</code></td>
+<td>Alternativa si no hay almacenamiento externo.</td>
+</tr>
+<tr>
+<td>Caché</td>
+<td><code>cache/tickets/</code></td>
+<td>Ruta considerada al borrar imágenes.</td>
+</tr>
+</tbody></table>
+<p>La base de datos solo guarda la URI de la imagen; el archivo se conserva por separado. Por ello, la eliminación de un gasto debe coordinar la operación SQL con el borrado del archivo.</p>
+<h2 id="4-13-respaldo-recuperacion-y-privacidad">4.13. Respaldo, recuperación y privacidad</h2>
+<ul>
+<li>La base de datos y las fotografías se guardan en el área privada de la aplicación; otros procesos no tienen acceso directo.</li>
+<li><code>android:allowBackup=&quot;true&quot;</code> permite que el sistema incluya los datos en el respaldo automático, según la configuración del dispositivo.</li>
+<li>La aplicación no envía información a Internet.</li>
+<li>La ubicación se obtiene solo al registrar un gasto y se guarda como texto en la base local.</li>
+<li>No se almacenan contraseñas ni tokens.</li>
+<li>Para una versión de producción se recomienda evaluar el cifrado de la base y de las fotografías, además de una política de respaldo explícita.</li>
+</ul>
+<h2 id="4-14-consultas-de-verificacion">4.14. Consultas de verificación</h2>
+<pre><code class="language-sql">-- Usuarios y cantidad de gastos
+SELECT u.id, u.nombre, COUNT(g.id) AS gastos
+FROM usuarios u
+LEFT JOIN gastos g ON g.usuario_id = u.id
+GROUP BY u.id, u.nombre;
+
+-- Saldo disponible por usuario
+SELECT u.id, u.nombre,
+       u.saldo - IFNULL(SUM(g.monto), 0) AS disponible
+FROM usuarios u
+LEFT JOIN gastos g ON g.usuario_id = u.id
+GROUP BY u.id, u.nombre;
+
+-- Gastos sin fotografía
+SELECT id, concepto, monto
+FROM gastos
+WHERE imagen_uri IS NULL OR TRIM(imagen_uri) = &#39;&#39;;
+
+-- Gastos sin ubicación
+SELECT id, concepto, monto
+FROM gastos
+WHERE ubicacion IS NULL OR TRIM(ubicacion) = &#39;&#39;;
+</code></pre>
+<h2 id="4-15-observaciones-y-mejoras-sugeridas">4.15. Observaciones y mejoras sugeridas</h2>
+<ol>
+<li><strong>Tipo de dato monetario:</strong> <code>REAL</code> puede introducir errores de redondeo. Se recomienda almacenar centavos como <code>INTEGER</code> o usar una representación decimal controlada.</li>
+<li><strong>Fechas:</strong> almacenar la fecha como texto con formato local impide ordenar y filtrar correctamente. Se recomienda guardar una marca de tiempo Unix o una cadena ISO 8601 y formatear al mostrar.</li>
+<li><strong>Correo único:</strong> si se requiere identificar usuarios por correo, se debe agregar una restricción <code>UNIQUE</code> y validar el formato.</li>
+<li><strong>Borrado lógico:</strong> para auditoría se podría agregar un campo <code>activo</code> o <code>eliminado_en</code> en lugar de borrar físicamente.</li>
+<li><strong>Categorías:</strong> una nueva entidad <code>categorias</code> permitiría clasificar los gastos y generar reportes.</li>
+<li><strong>Moneda:</strong> agregar un campo <code>moneda</code> si se prevé registrar gastos en distintas divisas.</li>
+<li><strong>Índice compuesto:</strong> para consultas frecuentes por usuario y fecha, un índice <code>(usuario_id, fecha)</code> sería más eficiente que dos índices separados.</li>
+<li><strong>Integridad de montos:</strong> agregar una restricción <code>CHECK (monto &gt; 0)</code> a nivel de base de datos, además de la validación de interfaz.</li>
+</ol>
+</section>
+</div>
+</body>
+</html>

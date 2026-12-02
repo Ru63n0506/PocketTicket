@@ -1,0 +1,19 @@
+# Archivos locales de Android Studio / Gradle
+.gradle/
+.idea/
+local.properties
+*.iml
+
+# Salidas de compilacion
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Entregable local
+PocketTicket_Proyecto_Entrega.zip
+
+# Sistema
+.DS_Store
+Thumbs.db
